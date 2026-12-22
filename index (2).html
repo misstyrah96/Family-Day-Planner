@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Day Anok Branok Alik Ja'tuh</title>
+<meta name="claude:search" content="A pastel kawaii family event planner for organizing a Family Day. Track family registrations, participants, activities, schedule, rooms, food, budget, committee, tasks, announcements and reports, with bunny and teddy illustrations.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{pink:'#F6A8C5',blush:'#FCE5ED',peach:'#FFC18F',cream:'#FFF9F5',mint:'#A8DCCB',lav:'#DCCDF5',cocoa:'#493B3D'}}}}</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+body{background:#FFF9F5;color:#493B3D;font-family:Nunito,system-ui,sans-serif}
+.card{background:#fff;border:2px solid #FCE5ED;border-radius:22px;padding:1.1rem;box-shadow:0 8px 22px -12px #f6a8c599}
+.btn{border-radius:999px;padding:.55rem 1rem;font-weight:700;background:#F6A8C5;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.inp{width:100%;border:2px solid #FCE5ED;border-radius:16px;padding:.55rem .8rem;background:#fff}
+:focus-visible{outline:3px solid #493B3D;outline-offset:2px}
+@media(max-width:767px){
+.inp{font-size:16px;min-height:46px;min-width:0}.btn{min-height:44px}
+.card{padding:.9rem;min-width:0}
+.app-main{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}
+.sheet{align-items:flex-end;padding:0}.sheet>.card{border-radius:28px 28px 0 0;max-height:88vh;max-height:88dvh;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}}
+dd{min-width:0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react=React</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.383.0/dist/umd/lucide-react.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script type="text/babel" data-presets="react">
+/** @jsx h */
+/** @jsxFrag React.Fragment */
+const {useState,useEffect}=React, L=window.LucideReact;
+let LANG='en';
+const M=Object.fromEntries(`Dashboard=Papan Pemuka|Family Registration=Pendaftaran Keluarga|Participant Management=Pengurusan Peserta|Event Activities=Aktiviti Acara|Event Schedule=Jadual Acara|Accommodation=Penginapan|Food & Catering=Makanan & Katering|Budget & Expenses=Bajet & Perbelanjaan|AJK / PIC=AJK / PIC|Task Management=Pengurusan Tugasan|Announcements=Pengumuman|Reports & Analytics=Laporan & Analisis|Settings=Tetapan|Home=Utama|Families=Keluarga|Activities=Aktiviti|Tasks=Tugasan|More=Lagi|Hello, Family Organizer!=Helo, Penganjur Keluarga!|Let’s make our Family Day memorable!=Jom jadikan Hari Keluarga kita penuh kenangan!|These dates have passed=Tarikh ini sudah berlalu|It’s Family Day! 🎉=Hari Keluarga sudah tiba! 🎉|Families registered=Keluarga berdaftar|Total participants=Jumlah peserta|Adults=Dewasa|Children=Kanak-kanak|Total budget=Jumlah bajet|Total expenses=Jumlah belanja|Total collection=Jumlah kutipan|Remaining balance (budget less expenses)=Baki (bajet tolak belanja)|Preparation progress:=Kemajuan persiapan:|Based on completed tasks.=Berdasarkan tugasan yang selesai.|Upcoming activities=Aktiviti akan datang|Recent registrations=Pendaftaran terkini|Announcements 💌=Pengumuman 💌|View activities=Lihat aktiviti|View families=Lihat keluarga|View announcements=Lihat pengumuman|people,=orang,|Spending by category=Belanja mengikut kategori|Budget health=Kedudukan bajet|Collection=Kutipan|Expenses=Perbelanjaan|of=daripada|Until=Hingga|at=di|. In charge:=. Penyelaras:|Participants by age group=Peserta mengikut umur|Family payments=Bayaran keluarga|Task status=Status tugasan|People per family=Ahli setiap keluarga|Adult=Dewasa|Child=Kanak-kanak|All=Semua|Paid=Dibayar|Partial=Separa|Unpaid=Belum bayar|Confirmed=Disahkan|Pending=Menunggu|Cancelled=Dibatalkan|Planned=Dirancang|Completed=Selesai|In Progress=Sedang berjalan|Available=Kosong|Assigned=Diperuntukkan|Checked In=Sudah daftar masuk|Ordered=Ditempah|Served=Dihidangkan|High=Tinggi|Medium=Sederhana|Low=Rendah|Important=Penting|Reminder=Peringatan|News=Berita|Venue=Tempat|Food=Makanan|Decoration=Hiasan|Games & Prizes=Permainan & Hadiah|Transport=Pengangkutan|Other=Lain-lain|Chairperson=Pengerusi|Treasurer=Bendahari|Secretary=Setiausaha|AJK Member=Ahli AJK|Family name=Nama keluarga|Head of family=Ketua keluarga|Contact number=Nombor telefon|Email address=Alamat e-mel|Registration date=Tarikh daftar|Amount paid (RM)=Jumlah dibayar (RM)|Payment status=Status bayaran|Registration status=Status pendaftaran|Name=Nama|Family=Keluarga|Age group=Kumpulan umur|T-shirt size=Saiz baju|Dietary note=Catatan pemakanan|Activity name=Nama aktiviti|Description=Keterangan|Event date=Tarikh acara|Start time=Masa mula|End time=Masa tamat|Location=Lokasi|Person in charge=Penyelaras|Activity status=Status aktiviti|Room=Bilik|Capacity=Kapasiti|Check-in=Daftar masuk|Status=Status|Meal=Hidangan|Date=Tarikh|Time=Masa|Servings=Bilangan hidangan|Caterer=Katerer|Category=Kategori|Amount (RM)=Jumlah (RM)|Payment date=Tarikh bayaran|Role=Jawatan|Responsibility=Tanggungjawab|Task name=Nama tugasan|Assigned to=Ditugaskan kepada|Priority=Keutamaan|Deadline=Tarikh akhir|Title=Tajuk|Message=Mesej|Type=Jenis|Not set=Belum ditetapkan|None=Tiada|View=Lihat|Edit=Sunting|Delete=Padam|Add=Tambah|Save=Simpan|Search=Cari|Filter=Tapis|Close=Tutup|will be removed.=akan dipadam.|Nothing here yet. Change the search or add a=Belum ada rekod. Ubah carian atau tambah|Event name=Nama acara|Event start date=Tarikh mula|Event end date=Tarikh tamat|Total budget (RM)=Jumlah bajet (RM)|Signed in as=Log masuk sebagai|). Data is stored in this browser only.=). Data disimpan dalam pelayar ini sahaja.|Save settings=Simpan tetapan|Settings saved=Tetapan disimpan|Restore sample data=Pulihkan data contoh|Notifications=Notifikasi|Profile=Profil|Role:=Peranan:|Open settings=Buka tetapan|family=keluarga|participant=peserta|activity=aktiviti|room=bilik|meal=hidangan|expense=perbelanjaan|member=ahli|task=tugasan|announcement=pengumuman|families=keluarga|participants=peserta|activities=aktiviti|rooms=bilik|meals=hidangan|expenses=perbelanjaan|committee=AJK|tasks=tugasan|announcements=pengumuman|Monthly payments=Bayaran bulanan|Expense list=Senarai perbelanjaan|Default monthly amount (RM)=Amaun bulanan asas (RM)|Monthly amount (RM)=Amaun sebulan (RM)|Family representative=Wakil keluarga|Total=Jumlah|Balance=Baki|Month name=Nama bulan|Edit month names=Sunting nama bulan|Total:=Jumlah:|Balance:=Baki:|Log in=Log masuk|Log out=Log keluar|Logging in=Sedang log masuk|Loading=Memuatkan|Password=Kata laluan|Show password=Tunjuk kata laluan|Hide password=Sembunyi kata laluan|Try again=Cuba lagi|Saving=Menyimpan|Saved=Disimpan|Private=Sulit|View only=Lihat sahaja|This information is private. Only the admin can see it.=Maklumat ini sulit. Hanya admin boleh melihatnya.|Wrong email or password. Please try again.=E-mel atau kata laluan salah. Sila cuba lagi.|Could not log in. Check your connection and try again.=Tidak dapat log masuk. Semak sambungan dan cuba lagi.|Could not load the latest data. Check your connection and try again.=Data terkini tidak dapat dimuatkan. Semak sambungan dan cuba lagi.|Your change is not saved yet. Check your connection and try again.=Perubahan belum disimpan. Semak sambungan dan cuba lagi.|Newer data was saved elsewhere, so your last change was not saved. Please redo it.=Data lebih baru telah disimpan di tempat lain. Sila buat perubahan terakhir sekali lagi.`.split('|').map(p=>p.split('=')));
+const tr=s=>{if(Array.isArray(s))return s.map(tr);if(LANG==='en'||typeof s!=='string')return s;const k=s.trim();if(M[k])return s.replace(k,M[k]);const m=k.match(/^(Add|Edit|Delete|Search) (.+?)(\?)?$/);if(m)return M[m[1]]+' '+(M[m[2]]||m[2])+(m[3]||'');return s.replace('days to go','hari lagi')};
+const h=(type,props,...kids)=>{if(typeof type==='string'){props={...props};if(type==='option'&&props.value===undefined)props.value=kids[0];['aria-label','placeholder','title'].forEach(a=>{if(props[a])props[a]=tr(props[a])});kids=kids.map(tr)}return React.createElement(type,props,...kids)};
+const rm=n=>'RM '+Number(n||0).toLocaleString();
+const dmy=v=>v?v.split('-').reverse().join('-'):'';
+/* shows dd-mm-yyyy, stores yyyy-mm-dd so sorting keeps working */
+const DateInput=({value,onChange,...p})=>{const [s,setS]=useState(dmy(value));return <input {...p} type="text" inputMode="numeric" placeholder="dd-mm-yyyy" value={s} onChange={e=>{const n=e.target.value.replace(/\D/g,'').slice(0,8),v=[n.slice(0,2),n.slice(2,4),n.slice(4)].filter(Boolean).join('-'),iso=dmy(v),d=new Date(iso+'T00:00Z'),ok=n.length===8&&!isNaN(d)&&d.toISOString().slice(0,10)===iso;setS(v);e.target.setCustomValidity(ok||!v?'':'dd-mm-yyyy');if(ok||!v)onChange(ok?iso:'')}}/>};
+const sum=(a,k)=>a.reduce((s,x)=>s+Number(x[k]||0),0);
+
+/* ---------- schema: one entry per collection (maps to a Firestore collection) ---------- */
+const f=(k,l,t='text',o)=>({k,l,t,o});
+const PAY=['Paid','Partial','Unpaid'], TS=['Pending','In Progress','Completed'];
+const S={
+ families:{one:'family',title:'familyName',status:'status',fields:[f('familyName','Family name'),f('head','Head of family'),f('phone','Contact number','tel'),f('email','Email address','email'),f('adults','Adults','number'),f('children','Children','number'),f('date','Registration date','date'),f('amount','Amount paid (RM)','number'),f('payment','Payment status','select',PAY),f('status','Registration status','select',['Confirmed','Pending','Cancelled'])]},
+ participants:{one:'participant',title:'name',status:'type',fields:[f('name','Name'),f('family','Family','ref','families.familyName'),f('type','Age group','select',['Adult','Child']),f('shirt','T-shirt size','select',['XS','S','M','L','XL']),f('diet','Dietary note')]},
+ activities:{one:'activity',title:'name',status:'status',fields:[f('name','Activity name'),f('desc','Description'),f('date','Event date','date'),f('start','Start time','time'),f('end','End time','time'),f('location','Location'),f('pic','Person in charge','ref','committee.name'),f('status','Activity status','select',['Planned','Confirmed','Completed'])]},
+ rooms:{one:'room',title:'room',status:'status',fields:[f('room','Room'),f('family','Family','ref','families.familyName'),f('beds','Capacity','number'),f('checkin','Check-in','date'),f('status','Status','select',['Available','Assigned','Checked In'])]},
+ meals:{one:'meal',title:'meal',status:'status',fields:[f('meal','Meal'),f('menu','Menu'),f('date','Date','date'),f('time','Time','time'),f('pax','Servings','number'),f('vendor','Caterer'),f('status','Status','select',['Planned','Ordered','Served'])]},
+ expenses:{one:'expense',title:'desc',status:'payment',fields:[f('category','Category','select',['Venue','Food','Decoration','Games & Prizes','Transport','Other']),f('desc','Description'),f('amount','Amount (RM)','number'),f('date','Payment date','date'),f('payment','Payment status','select',PAY)]},
+ committee:{one:'member',title:'name',status:'role',fields:[f('name','Name'),f('role','Role','select',['Chairperson','Treasurer','Secretary','AJK Member']),f('area','Responsibility'),f('phone','Contact number','tel')]},
+ tasks:{one:'task',title:'name',status:'status',fields:[f('name','Task name'),f('desc','Description'),f('assignee','Assigned to','ref','committee.name'),f('priority','Priority','select',['High','Medium','Low']),f('deadline','Deadline','date'),f('status','Task status','select',TS)]},
+ announcements:{one:'announcement',title:'title',status:'kind',fields:[f('title','Title'),f('message','Message'),f('date','Date','date'),f('kind','Type','select',['Important','Reminder','News'])]}
+};
+
+/* ---------- sample data (all fictional) ---------- */
+const mk=(c,rows)=>rows.map((r,i)=>({id:c+i,...Object.fromEntries(S[c].fields.map((x,j)=>[x.k,r[j]]))}));
+const D='2027-04-23';
+const seed={
+ families:mk('families',[['Rahman Family','Aiman Rahman','000-111 2001','aiman@example.com',4,3,'2026-12-18',350,'Paid','Confirmed'],['Tan Family','Mei Tan','000-111 2002','mei@example.com',2,2,'2026-12-15',100,'Partial','Confirmed'],['Kumar Family','Devi Kumar','000-111 2003','devi@example.com',3,1,'2026-12-12',200,'Paid','Confirmed'],['Iskandar Family','Sara Iskandar','000-111 2004','sara@example.com',2,3,'2026-12-20',0,'Unpaid','Pending']]),
+ participants:mk('participants',[['Aiman Rahman','Rahman Family','Adult','L',''],['Lily Rahman','Rahman Family','Child','S','No nuts'],['Mei Tan','Tan Family','Adult','M','Vegetarian'],['Arun Kumar','Kumar Family','Child','XS',''],['Sara Iskandar','Iskandar Family','Adult','M','']]),
+ activities:mk('activities',[['Opening & Breakfast','Welcome speech and morning meal',D,'08:30','09:30','Main Pavilion','Nadia','Confirmed'],['Treasure Hunt','Family teams follow clues around the garden',D,'10:00','11:30','Flower Garden','Hakim','Planned'],['Sack Race & Games','Friendly races for all ages',D,'14:30','16:00','Open Field','Priya','Planned'],['BBQ & Lucky Draw','Dinner, prizes and group photo',D,'19:30','22:00','Lakeside Deck','Nadia','Confirmed']]),
+ rooms:mk('rooms',[['Bunny Chalet 1','Rahman Family',8,D,'Assigned'],['Teddy Chalet 2','Tan Family',4,D,'Assigned'],['Daisy Room 3','',5,D,'Available']]),
+ meals:mk('meals',[['Breakfast','Nasi lemak, fruit, milo',D,'08:30',60,'Dapur Ceria','Ordered'],['Lunch','Chicken rice, vegetable curry',D,'12:30',60,'Dapur Ceria','Planned'],['BBQ Dinner','Satay, corn, grilled fish',D,'19:30',65,'Smoky Bear BBQ','Planned']]),
+ expenses:mk('expenses',[['Venue','Chalet and hall deposit',1500,'2026-11-20','Paid'],['Food','Catering deposit',900,'2026-12-05','Partial'],['Decoration','Balloons and banners',260,'2026-12-10','Paid'],['Games & Prizes','Lucky draw gifts',480,'2026-12-18','Unpaid']]),
+ committee:mk('committee',[['Nadia','Chairperson','Overall planning','000-222 3001'],['Hakim','Treasurer','Budget and collection','000-222 3002'],['Priya','AJK Member','Games and prizes','000-222 3003']]),
+ tasks:mk('tasks',[['Book the venue','Confirm chalets and hall','Nadia','High','2026-11-30','Completed'],['Collect fees','Follow up unpaid families','Hakim','High','2027-01-31','In Progress'],['Buy lucky draw gifts','Kids and adult prizes','Priya','Medium','2027-02-15','Pending'],['Design banner','Pastel welcome banner','Priya','Low','2026-12-10','Completed'],['Confirm menu','Check dietary needs','Nadia','Medium','2027-02-01','Pending']]),
+ announcements:mk('announcements',[['Fee payment reminder','Please settle family fees by 31 January.','2026-12-21','Important'],['Wear pastel!','Come in your favourite pastel colour.','2026-12-16','News']])
+};
+
+/* ---------- repository: swap for Firestore (onSnapshot / addDoc / updateDoc / deleteDoc) ---------- */
+const KEY='olfd-v1';
+const repo={load(){try{const d=JSON.parse(localStorage.getItem(KEY).replaceAll('2027-03-20','2027-04-23').replaceAll('2026-04-2','2027-04-2'));if(d&&!d.settings.end)d.settings.end='2027-04-24';return d}catch{return null}},save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}}};
+/* Firebase Auth will supply the signed-in user; the role decides who can edit */
+const SUPABASE_URL='https://mtspqcqqzzwgmugwtyxe.supabase.co';
+const SUPABASE_KEY='PASTE_YOUR_PUBLISHABLE_KEY';
+const ADMIN='misstyrah960@gmail.com';
+/* accept only a browser-safe key: sb_publishable_... or the legacy anon key */
+const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch{return null}};
+const ready=SUPABASE_KEY.startsWith('sb_publishable_')||jwtRole(SUPABASE_KEY)==='anon';
+const sb=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let canEdit=false; /* display only: RLS is what enforces this */
+const PRIVATE=['families','participants','expenses'];
+const vis=x=>canEdit||!['phone','family'].includes(x.k);
+
+/* ---------- art & shared pieces ---------- */
+const Family=({size})=><svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Cartoon family" stroke="#493B3D" strokeWidth="2" strokeLinejoin="round"><circle cx="50" cy="50" r="48" fill="#FFF9F5"/><path d="M50 20C36 11 41 2 50 9C59 2 64 11 50 20Z" fill="#F6A8C5"/>{[[26,42,13,'#A8DCCB'],[74,42,13,'#DCCDF5'],[40,62,10,'#FFC18F'],[64,66,9,'#F6A8C5']].map(([x,y,r,c])=><g key={x}><path d={`M${x-r} 92Q${x-r} ${y+r} ${x} ${y+r}Q${x+r} ${y+r} ${x+r} 92Z`} fill={c}/><circle cx={x} cy={y} r={r} fill="#FFE0C7"/><path d={`M${x-r} ${y-2}Q${x} ${y-r*1.7} ${x+r} ${y-2}Q${x} ${y-r*.6} ${x-r} ${y-2}Z`} fill="#493B3D"/><circle cx={x-r/3} cy={y+1} r="1"/><circle cx={x+r/3} cy={y+1} r="1"/><path d={`M${x-3} ${y+5}q3 3 6 0`} fill="none"/></g>)}</svg>;
+const Pal=({bear,size=110})=>{if(!bear)return <Family size={size}/>;const c='#FFC18F';return(
+<svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" stroke="#493B3D" strokeWidth="2" fill={c}>
+{bear?<><circle cx="25" cy="30" r="13"/><circle cx="75" cy="30" r="13"/></>:<><ellipse cx="35" cy="24" rx="10" ry="22"/><ellipse cx="65" cy="24" rx="10" ry="22"/><path d="M35 12v22M65 12v22" stroke="#F6A8C5" strokeWidth="6" strokeLinecap="round"/></>}
+<ellipse cx="50" cy="62" rx="35" ry="31"/><g fill="#493B3D"><circle cx="38" cy="58" r="3.5"/><circle cx="62" cy="58" r="3.5"/><circle cx="50" cy="67" r="3"/></g><path d="M43 73q4 4 7-2q3 6 7 2" fill="none"/><g fill="#F6A8C5" stroke="none" opacity=".8"><circle cx="27" cy="69" r="6"/><circle cx="73" cy="69" r="6"/></g></svg>)};
+const tone=v=>/Paid$|Confirmed|Completed|Served|Checked|Available/.test(v)&&v!=='Unpaid'?'bg-mint':/Pending|Partial|Planned|Medium|Reminder/.test(v)?'bg-peach':/Unpaid|High|Important|Cancel/.test(v)?'bg-pink':'bg-lav';
+const Badge=({v})=><span className={'inline-block rounded-full px-3 py-0.5 text-xs font-bold '+tone(v)}>{v}</span>;
+const Bar=({pct,c='bg-pink'})=><div className="h-4 rounded-full bg-blush overflow-hidden"><div className={'h-full rounded-full '+c} style={{width:Math.min(100,pct)+'%'}}/></div>;
+const Stat=({icon,label,value,c})=>{const I=L[icon];return <div className={'rounded-3xl p-3 md:p-4 min-w-0 '+c}><I size={22}/><div className="text-xl md:text-2xl font-black mt-1 md:mt-2 break-words">{value}</div><div className="text-sm font-semibold">{label}</div></div>};
+const Modal=({title,close,children})=><div className="sheet fixed inset-0 z-50 bg-cocoa/40 flex items-center justify-center p-4" onClick={close}><div role="dialog" aria-label={title} className="card w-full max-w-lg max-h-[85vh] overflow-y-auto" onClick={e=>e.stopPropagation()}><div className="flex justify-between mb-3"><h2 className="text-xl font-black">{title}</h2><button aria-label="Close" className="p-3 -m-2 shrink-0" onClick={close}><L.X/></button></div>{children}</div></div>;
+
+/* ---------- generic module: add, edit, view, delete, search, filter ---------- */
+function Module({c,db,set,query}){
+ const s=S[c]; const [q,setQ]=useState(query||''),[flt,setF]=useState('All'),[modal,setM]=useState(null);
+ const opts=s.fields.find(x=>x.k===s.status).o;
+ const rows=db[c].filter(r=>(flt==='All'||r[s.status]===flt)&&Object.values(r).map(v=>/^\d{4}-\d\d-\d\d$/.test(v)?dmy(v):v).join(' ').toLowerCase().includes(q.toLowerCase()));
+ const show=(x,r)=>x.t==='date'&&r[x.k]?dmy(r[x.k]):x.k==='amount'?rm(r[x.k]):r[x.k]===''||r[x.k]==null?'Not set':r[x.k];
+ const submit=e=>{e.preventDefault();const r={...modal.r};set(c,r.id?db[c].map(o=>o.id===r.id?r:o):[{...r,id:c+Date.now()},...db[c]]);setM(null)};
+ const blank=()=>Object.fromEntries(s.fields.map(x=>[x.k,x.t==='select'?x.o[0]:x.t==='number'?0:x.t==='date'?D:'']));
+ return <div className="space-y-4">
+  <div className="flex flex-wrap gap-2">
+   <input className="inp flex-1 min-w-[10rem]" aria-label="Search" placeholder={'Search '+c} value={q} onChange={e=>setQ(e.target.value)}/>
+   <select className="inp !w-auto" aria-label="Filter" value={flt} onChange={e=>setF(e.target.value)}>{['All',...opts].map(o=><option key={o}>{o}</option>)}</select>
+   {canEdit&&<button className="btn" onClick={()=>setM({mode:'form',r:blank()})}>Add {s.one}</button>}
+  </div>
+  {!rows.length&&<div className="card text-center"><div className="flex justify-center"><Pal size={80}/></div>Nothing here yet. Change the search or add a {s.one}.</div>}
+  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{rows.map(r=><article key={r.id} className="card hover:-translate-y-1 transition">
+   <div className="flex justify-between gap-2"><h3 className="font-black text-lg">{r[s.title]}</h3><div><Badge v={r[s.status]}/></div></div>
+   <dl className="my-2 text-sm space-y-0.5">{s.fields.filter(x=>vis(x)&&x.k!==s.title&&x.k!==s.status).slice(0,c==='activities'?6:4).map(x=><div key={x.k} className="flex gap-2"><dt className="opacity-70">{x.l}</dt><dd className="ml-auto text-right font-semibold">{show(x,r)}</dd></div>)}
+   {c==='families'&&<div className="flex justify-between"><dt>Total participants</dt><dd className="font-black">{+r.adults+ +r.children}</dd></div>}</dl>
+   {c==='tasks'&&canEdit&&<select className="inp text-sm mb-2" aria-label="Task status" value={r.status} onChange={e=>set(c,db[c].map(o=>o.id===r.id?{...o,status:e.target.value}:o))}>{TS.map(o=><option key={o}>{o}</option>)}</select>}
+   <div className="flex gap-2 justify-end">{[['Eye','View','view'],['Pencil','Edit','form'],['Trash2','Delete','del']].map(([i,l,m])=>{const I=L[i];return(m==='view'||canEdit)&&<button key={m} title={l} aria-label={l} className="rounded-full bg-blush p-3 md:p-2 hover:bg-pink" onClick={()=>setM({mode:m,r:{...r}})}><I size={16}/></button>})}</div>
+  </article>)}</div>
+  {modal&&<Modal close={()=>setM(null)} title={{view:modal.r[s.title],del:'Delete '+s.one+'?',form:(modal.r.id?'Edit ':'Add ')+s.one}[modal.mode]}>
+   {modal.mode==='view'&&s.fields.filter(vis).map(x=><p key={x.k} className="py-1 border-b border-blush"><b>{x.l}:</b> {show(x,modal.r)}</p>)}
+   {modal.mode==='del'&&<div><p className="mb-4">{modal.r[s.title]} will be removed.</p><button className="btn" onClick={()=>{set(c,db[c].filter(o=>o.id!==modal.r.id));setM(null)}}>Delete {s.one}</button></div>}
+   {modal.mode==='form'&&<form onSubmit={submit} className="grid sm:grid-cols-2 gap-3">{s.fields.map((x,i)=>{const p={className:'inp',value:modal.r[x.k],required:i===0||x.k===s.title,onChange:e=>setM({...modal,r:{...modal.r,[x.k]:e.target.value}})};
+    const list=x.t==='ref'?['',...db[x.o.split('.')[0]].map(o=>o[x.o.split('.')[1]])]:x.o;
+    return <label key={x.k} className="text-sm font-bold">{x.l}{list?<select {...p}>{list.map(o=><option key={o} value={o}>{o||'None'}</option>)}</select>:x.t==='date'?<DateInput {...p} onChange={v=>p.onChange({target:{value:v}})}/>:<input {...p} type={x.t} min={x.t==='number'?0:undefined}/>}</label>})}
+    <button className="btn sm:col-span-2">Save {s.one}</button></form>}
+  </Modal>}
+ </div>}
+
+/* ---------- pages ---------- */
+const totals=db=>{if(db.summary)return{col:0,exp:0,...db.summary};const fam=db.families.filter(x=>x.status!=='Cancelled');const a=sum(fam,'adults'),k=sum(fam,'children');return{fam:fam.length,a,k,col:sum(db.families,'amount'),exp:sum(db.expenses,'amount'),pct:db.tasks.length?Math.round(100*db.tasks.filter(t=>t.status==='Completed').length/db.tasks.length):0}};
+const H=({children})=><h2 className="font-black text-lg mb-3">{children}</h2>;
+const byTime=a=>[...a].sort((x,y)=>(x.date+x.start).localeCompare(y.date+y.start));
+
+function Dashboard({db,go}){
+ const t=totals(db), days=Math.max(0,Math.ceil((new Date(db.settings.date+'T00:00')-new Date())/864e5));
+ return <div className="space-y-5">
+  <section className="rounded-[28px] p-5 sm:p-8 flex flex-wrap items-center gap-4 bg-gradient-to-br from-blush via-lav to-mint">
+   <div className="flex-1 min-w-[14rem]"><h2 className="text-2xl sm:text-4xl font-black">Hello, Family Organizer!</h2><p className="font-semibold mt-1">Let’s make our Family Day memorable!</p>
+   <div className="flex gap-3 mt-4 items-stretch">{[db.settings.date,db.settings.end].map((v,i)=>{const d=new Date(v+'T00:00'),p=o=>d.toLocaleDateString(LANG==='ms'?'ms-MY':'en-GB',o);return <div key={i} className={'w-28 sm:w-32 rounded-3xl bg-white overflow-hidden text-center shadow-lg '+(i?'rotate-2':'-rotate-2')}><div className={'py-1 font-black '+(i?'bg-peach':'bg-pink')}>{p({month:'long'})}</div><div className="text-4xl sm:text-5xl font-black leading-tight">{d.getDate()}</div><div className="text-sm font-bold">{p({weekday:'long'})}</div><div className="text-xs pb-2">{d.getFullYear()} 🌸</div></div>})}</div><p className="inline-block mt-3 bg-white rounded-full px-4 py-1 font-bold">{days>0?days+' days to go 💕':new Date(db.settings.end+'T23:59')<new Date()?'These dates have passed':'It’s Family Day! 🎉'}</p></div>
+   <svg className="w-36 sm:w-52 max-w-full mx-auto" viewBox="0 0 200 150" role="img" aria-label="Family Day" stroke="#493B3D" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"><circle cx="100" cy="26" r="16" fill="#FFC18F"/><path d="M32 62q-6 20 8 42M52 52q4 22-12 52M166 58q8 22-6 46" fill="none"/><ellipse cx="30" cy="42" rx="16" ry="20" fill="#F6A8C5"/><ellipse cx="56" cy="32" rx="16" ry="20" fill="#DCCDF5"/><ellipse cx="168" cy="38" rx="16" ry="20" fill="#F6A8C5"/><path d="M10 136Q100 112 190 136Q100 154 10 136Z" fill="#A8DCCB"/><path d="M45 134L105 55L165 134Z" fill="#FFF9F5"/><path d="M105 55L83 134H45ZM105 55L127 134H165Z" fill="#F6A8C5"/><path d="M105 55V42l18 6-18 6" fill="#FFC18F"/><path d="M105 122c-20-11-11-28 0-17 11-11 20 6 0 17Z" fill="#F6A8C5"/></svg></section>
+  <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+   <Stat icon="Home" label="Families registered" value={t.fam} c="bg-blush"/><Stat icon="Users" label="Total participants" value={t.a+t.k} c="bg-lav"/><Stat icon="User" label="Adults" value={t.a} c="bg-mint"/>
+   <Stat icon="Baby" label="Children" value={t.k} c="bg-peach"/><Stat icon="PiggyBank" label="Total budget" value={canEdit?rm(db.settings.budget):'Private'} c="bg-mint"/><Stat icon="Receipt" label="Total expenses" value={canEdit?rm(t.exp):'Private'} c="bg-blush"/></div>
+  <div className="card"><H>Preparation progress: {t.pct}% 👨‍👩‍👧‍👦</H><Bar pct={t.pct}/><p className="text-sm mt-2">Based on completed tasks.</p></div>
+  <div className="grid lg:grid-cols-3 gap-4">
+   <div className="card"><H>Upcoming activities</H>{byTime(db.activities).filter(a=>a.status!=='Completed').slice(0,4).map(a=><div key={a.id} className="py-2 border-b border-blush"><div className="flex justify-between gap-2"><b>{a.name}</b><div><Badge v={a.status}/></div></div><p className="text-sm">{dmy(a.date)}, {a.start}, {a.location}</p></div>)}<button className="btn mt-3" onClick={()=>go('activities')}>View activities</button></div>
+   {canEdit&&<div className="card"><H>Recent registrations</H>{[...db.families].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(x=><div key={x.id} className="py-2 border-b border-blush flex justify-between gap-2"><div><b>{x.familyName}</b><p className="text-sm">{+x.adults+ +x.children} people, {dmy(x.date)}</p></div><div><Badge v={x.status}/></div></div>)}<button className="btn mt-3" onClick={()=>go('families')}>View families</button></div>}
+   <div className="card"><H>Announcements 💌</H>{db.announcements.slice(0,3).map(a=><div key={a.id} className="bg-cream rounded-2xl p-3 mb-2"><Badge v={a.kind}/><b className="block">{a.title}</b><p className="text-sm">{a.message}</p></div>)}<button className="btn" onClick={()=>go('announcements')}>View announcements</button></div>
+  </div></div>}
+
+function Money({db}){
+ const t=totals(db), cats=S.expenses.fields[0].o.map(c=>[c,sum(db.expenses.filter(e=>e.category===c),'amount')]).filter(x=>x[1]);
+ const col=['#F6A8C5','#FFC18F','#A8DCCB','#DCCDF5','#493B3D','#FCE5ED']; let at=0;
+ const stops=cats.map(([,v],i)=>{const a=at;at+=v/t.exp*100;return `${col[i]} ${a}% ${at}%`}).join();
+ return <div className="space-y-4 mb-4"><div className="grid grid-cols-2 lg:grid-cols-4 gap-3"><Stat icon="PiggyBank" label="Total budget" value={rm(db.settings.budget)} c="bg-lav"/><Stat icon="Wallet" label="Total collection" value={rm(t.col)} c="bg-mint"/><Stat icon="Receipt" label="Total expenses" value={rm(t.exp)} c="bg-blush"/><Stat icon="Heart" label="Remaining balance (budget less expenses)" value={rm(db.settings.budget-t.exp)} c="bg-peach"/></div>
+  <div className="grid md:grid-cols-2 gap-4"><div className="card"><H>Spending by category</H><div className="flex items-center gap-4 flex-wrap"><div className="w-36 h-36 rounded-full border-2 border-cocoa" style={{background:t.exp?`conic-gradient(${stops})`:'#FCE5ED'}}/><ul>{cats.map(([c,v],i)=><li key={c} className="text-sm"><span className="inline-block w-3 h-3 rounded-full mr-2" style={{background:col[i]}}/>{c}: <b>{rm(v)}</b></li>)}</ul></div></div>
+  <div className="card space-y-3"><H>Budget health</H>{[['Collection',t.col,'bg-mint'],['Expenses',t.exp,'bg-pink']].map(([l,v,c])=><div key={l}><p className="text-sm font-bold">{l}: {rm(v)} of {rm(db.settings.budget)}</p><Bar pct={v/db.settings.budget*100||0} c={c}/></div>)}</div></div></div>}
+
+const MONTHS=['September 2026','October 2026','November 2026','December 2026','January 2027','February 2027','March 2027','April 2027'];
+function Pay({db,set}){
+ const names=db.settings.months||MONTHS;
+ const fams=db.families.filter(x=>x.status!=='Cancelled');
+ const rename=(i,v)=>set('settings',{...db.settings,months:names.map((o,j)=>j===i?v:o)});
+ const tick=(id,i)=>set('families',db.families.map(x=>{if(x.id!==id)return x;const months={...x.months};if(months[i])delete months[i];else months[i]={date:new Date().toLocaleDateString('en-CA'),fee:+(x.fee??0)};const list=Object.values(months);return{...x,months,amount:sum(list,'fee'),payment:list.length===names.length?'Paid':list.length?'Partial':'Unpaid'}}));
+ const monthInput=(n,i)=><input className="inp !px-2 text-center font-bold" aria-label="Month name" disabled={!canEdit} value={n} onChange={e=>rename(i,e.target.value)}/>;
+ const rate=x=><input className="inp !w-24 text-center font-bold" type="number" inputMode="decimal" min="0" aria-label={'Monthly amount, '+x.head} disabled={!canEdit} value={x.fee??''} onChange={e=>set('families',db.families.map(o=>o.id===x.id?{...o,fee:e.target.value}:o))}/>;
+ const cell=(x,n,i)=>{const p=(x.months||{})[i];return <button disabled={!canEdit||(!p&&!(x.fee>0))} aria-pressed={!!p} aria-label={x.head+', '+n} className={'w-full min-h-[3.25rem] rounded-2xl font-bold text-sm '+(p?'bg-mint':'bg-blush')} onClick={()=>tick(x.id,i)}>{p?'✓ '+rm(p.fee):''}<div className="text-xs font-normal">{p?dmy(p.date):''}</div></button>};
+ const paid=x=>rm(sum(Object.values(x.months||{}),'fee'));
+ const owed=x=>rm((names.length-Object.keys(x.months||{}).length)*(x.fee??0));
+ return <>
+  <div className="md:hidden space-y-3">
+   <details className="card"><summary className="font-bold py-2">Edit month names</summary><div className="grid grid-cols-2 gap-2 mt-2">{names.map((n,i)=><div key={i}>{monthInput(n,i)}</div>)}</div></details>
+   {fams.map(x=><article key={x.id} className="card"><h3 className="font-black text-lg">{x.head}</h3><p className="text-sm">{x.familyName}</p>
+    <label className="flex items-center justify-between gap-2 my-2 text-sm font-bold">Monthly amount (RM){rate(x)}</label>
+    <div className="grid grid-cols-2 gap-2">{names.map((n,i)=><div key={i} className="text-center"><p className="text-xs font-bold truncate">{n}</p>{cell(x,n,i)}</div>)}</div>
+    <div className="flex justify-between mt-3 font-bold"><p>Total: {paid(x)}</p><p>Balance: {owed(x)}</p></div></article>)}
+  </div>
+  <div className="card hidden md:block"><div className="overflow-x-auto"><table className="text-sm text-center border-separate border-spacing-1"><thead><tr><th className="sticky left-0 bg-white text-left min-w-[9rem]">Family representative</th><th className="px-2">Monthly amount (RM)</th>{names.map((n,i)=><th key={i} className="min-w-[8rem]">{monthInput(n,i)}</th>)}<th className="px-2">Total</th><th className="px-2">Balance</th></tr></thead>
+  <tbody>{fams.map(x=><tr key={x.id}><th className="sticky left-0 bg-white text-left">{x.head}<div className="text-xs font-normal">{x.familyName}</div></th><td>{rate(x)}</td>{names.map((n,i)=><td key={i}>{cell(x,n,i)}</td>)}<td className="font-black whitespace-nowrap">{paid(x)}</td><td className="whitespace-nowrap">{owed(x)}</td></tr>)}</tbody></table></div></div></>}
+function Budget({db,set}){
+ const [tab,setTab]=useState('pay');
+ return <><Money db={db}/><div className="flex gap-2 mb-4">{[['pay','Monthly payments'],['list','Expense list']].map(([k,l])=><button key={k} aria-pressed={tab===k} className={'btn '+(tab===k?'':'!bg-blush')} onClick={()=>setTab(k)}>{l}</button>)}</div>{tab==='pay'?<Pay db={db} set={set}/>:<Module c="expenses" db={db} set={set}/>}</>}
+function Schedule({db}){return <div className="card">{byTime(db.activities).map(a=><div key={a.id} className="flex gap-3 py-3 border-b border-blush"><div className="w-24 shrink-0 font-black">{a.start}<p className="text-xs font-semibold">{dmy(a.date)}</p></div><div className="border-l-4 border-pink rounded pl-3 flex-1"><b>{a.name}</b> <Badge v={a.status}/><p className="text-sm">Until {a.end} at {a.location}. In charge: {a.pic||'Not set'}</p></div></div>)}</div>}
+
+function Reports({db}){
+ const t=totals(db), group=(c,k)=>S[c].fields.find(x=>x.k===k).o.map(o=>[o,db[c].filter(r=>r[k]===o).length]);
+ const chart=(title,data)=><div className="card space-y-2"><H>{title}</H>{data.map(([l,v])=><div key={l}><p className="text-sm font-bold">{l}: {v}</p><Bar pct={v/Math.max(1,...data.map(d=>d[1]))*100}/></div>)}</div>;
+ return <div className="grid md:grid-cols-2 gap-4">{chart('Participants by age group',[['Adults',t.a],['Children',t.k]])}{canEdit&&chart('Family payments',group('families','payment'))}{chart('Task status',group('tasks','status'))}{canEdit&&chart('People per family',db.families.map(x=>[x.familyName,+x.adults+ +x.children]))}</div>}
+
+function Settings({db,set,logout}){
+ const [v,setV]=useState(db.settings),[msg,setMsg]=useState('');
+ return <form className="card max-w-md space-y-3" onSubmit={e=>{e.preventDefault();if(!canEdit)return;set('settings',{...db.settings,event:v.event,date:v.date,end:v.end,budget:v.budget});setMsg('Settings saved')}}>
+  {[['event','Event name','text'],['date','Event start date','date'],['end','Event end date','date'],['budget','Total budget (RM)','number']].filter(x=>canEdit||x[0]!=='budget').map(([k,l,ty])=><label key={k} className="block font-bold">{l}{!canEdit?<p className="inp">{ty==='date'?dmy(v[k]):v[k]}</p>:ty==='date'?<DateInput className="inp" required value={v[k]} onChange={n=>setV(o=>({...o,[k]:n}))}/>:<input className="inp" required type={ty} value={v[k]} onChange={e=>setV({...v,[k]:e.target.value})}/>}</label>)}
+  <div className="flex gap-2">{canEdit&&<button className="btn">Save settings</button>}<button type="button" className="btn !bg-lav" onClick={logout}>Log out</button></div><p role="status">{msg}</p></form>}
+
+/* ---------- cloud data: planner_private holds the full record (admin),
+   planner_public holds a filtered copy rebuilt on every save ---------- */
+const pick=(a,keys)=>(a||[]).map(r=>Object.fromEntries(['id',...keys].map(k=>[k,r[k]??''])));
+const keys=(c,hide=[])=>S[c].fields.map(x=>x.k).filter(k=>!hide.includes(k));
+const toPublic=db=>{const t=totals(db);return{
+ settings:{event:db.settings.event,date:db.settings.date,end:db.settings.end},
+ summary:{fam:t.fam,a:t.a,k:t.k,pct:t.pct},
+ activities:pick(db.activities,keys('activities')),meals:pick(db.meals,keys('meals')),
+ rooms:pick(db.rooms,keys('rooms',['family'])),committee:pick(db.committee,keys('committee',['phone'])),
+ tasks:pick(db.tasks,keys('tasks')),announcements:pick(db.announcements,keys('announcements'))}};
+const blankDb=()=>({...Object.fromEntries(Object.keys(S).map(k=>[k,[]])),settings:{event:'Family Day',date:D,end:'2027-04-24',budget:0}});
+
+function useCloud(session){
+ const admin=session.user.email.toLowerCase()===ADMIN;
+ const [db,setState]=useState(null),[status,setStatus]=useState(''),[msg,setMsg]=useState(''),[ver,setVer]=useState(0);
+ const r=React.useRef({db:null,version:null,dirty:false,busy:false,seq:0,timer:null}).current;
+ const show=d=>{r.db=d;setState(d)};
+ const row=t=>sb.from(t).select('data,updated_at').eq('id','main').maybeSingle();
+ const load=async(force)=>{
+  if(!force&&(r.dirty||r.busy))return;
+  const n=++r.seq, res=await row(admin?'planner_private':'planner_public');
+  if(n!==r.seq||(!force&&(r.dirty||r.busy)))return;
+  if(res.error){setMsg('Could not load the latest data. Check your connection and try again.');return}
+  const data=res.data?.data;
+  if(admin&&!data?.families){
+   const pub=await row('planner_public');
+   if(pub.error||Object.keys(pub.data?.data||{}).length){setMsg('Public data exists but private data is missing. Nothing was overwritten.');return}
+   r.version=res.data?.updated_at??null; show(repo.load()||initial()); r.dirty=true; flush(); return}
+  if(admin&&res.data.updated_at===r.version){setMsg('');return}
+  r.version=res.data?.updated_at??null; show({...blankDb(),...data}); setVer(v=>v+1); setMsg('')};
+ const flush=async()=>{
+  clearTimeout(r.timer);
+  if(!admin||r.busy||!r.dirty)return;
+  r.busy=true;r.dirty=false;setStatus('Saving');
+  const d=r.db, {data,error}=await sb.rpc('save_planner',{pub:toPublic(d),priv:d,expected:r.version});
+  r.busy=false;
+  if(!error){r.version=data;setStatus('Saved');setMsg('');if(r.dirty)await flush()}
+  else if(error.message.includes('STALE')){r.dirty=false;setStatus('');await load(true);setMsg('Newer data was saved elsewhere, so your last change was not saved. Please redo it.')}
+  else{r.dirty=true;setStatus('');setMsg('Your change is not saved yet. Check your connection and try again.')}};
+ const set=(k,v)=>{if(!admin)return;show({...r.db,[k]:v});r.dirty=true;clearTimeout(r.timer);r.timer=setTimeout(flush,700)};
+ const retry=()=>r.dirty?flush():load();
+ useEffect(()=>{
+  load();
+  const back=()=>{if(document.visibilityState==='visible')retry()};
+  const leave=e=>{if(r.dirty||r.busy){e.preventDefault();e.returnValue=''}};
+  document.addEventListener('visibilitychange',back);addEventListener('online',back);addEventListener('beforeunload',leave);
+  const ch=sb.channel('planner').on('postgres_changes',{event:'*',schema:'public',table:admin?'planner_private':'planner_public'},()=>load()).subscribe(st=>{if(st==='SUBSCRIBED')load()});
+  return()=>{clearTimeout(r.timer);document.removeEventListener('visibilitychange',back);removeEventListener('online',back);removeEventListener('beforeunload',leave);sb.removeChannel(ch)}},[]);
+ return{db,set,status,msg,retry,ver,flush,pending:()=>r.dirty||r.busy}}
+
+function Login({swap}){
+ const [email,setE]=useState(''),[pw,setP]=useState(''),[see,setSee]=useState(false),[busy,setB]=useState(false),[err,setErr]=useState('');
+ const go=async e=>{e.preventDefault();setB(true);setErr('');
+  const {error}=await sb.auth.signInWithPassword({email:email.trim(),password:pw});
+  if(error){setErr(error.message.includes('Invalid login')?'Wrong email or password. Please try again.':'Could not log in. Check your connection and try again.');setB(false)}};
+ return <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blush via-lav to-mint"><form className="card w-full max-w-sm space-y-3" onSubmit={go}>
+  <div className="flex justify-center items-end"><Pal/><Pal bear/></div>
+  <h1 className="text-2xl font-black text-center">Family Day Anok Branok Alik Ja'tuh</h1>
+  <label className="block font-bold">Email address<input className="inp" type="email" autoComplete="username" required value={email} onChange={e=>setE(e.target.value)}/></label>
+  <label className="block font-bold">Password<div className="flex gap-2"><input className="inp" type={see?'text':'password'} autoComplete="current-password" required value={pw} onChange={e=>setP(e.target.value)}/><button type="button" className="btn !bg-blush" aria-label={see?'Hide password':'Show password'} onClick={()=>setSee(!see)}>{see?<L.EyeOff size={18}/>:<L.Eye size={18}/>}</button></div></label>
+  {!ready&&<p role="alert">The app is not configured yet: add the publishable key.</p>}
+  <p role="alert" className="font-bold text-sm">{err}</p>
+  <button className="btn w-full" disabled={busy||!ready}>{busy?<span className="inline-flex gap-2"><L.Loader2 size={20} className="animate-spin"/>Logging in</span>:'Log in'}</button>
+  <button type="button" className="w-full font-bold text-sm" onClick={swap}>{LANG==='en'?'Bahasa Melayu':'English'}</button></form></div>}
+
+function App(){
+ const [session,setS]=useState(undefined),[lang,setLang]=useState(()=>{try{return localStorage.getItem('olfd-lang')||'en'}catch{return 'en'}});
+ LANG=lang;
+ const swap=()=>{const n=lang==='en'?'ms':'en';setLang(n);try{localStorage.setItem('olfd-lang',n)}catch{}};
+ useEffect(()=>{if(!sb){setS(null);return}
+  const {data}=sb.auth.onAuthStateChange((_,s)=>setS(s));return()=>data.subscription.unsubscribe()},[]);
+ if(session===undefined)return <p className="p-8 text-center font-bold">Loading</p>;
+ if(!session)return <Login swap={swap}/>;
+ canEdit=session.user.email.toLowerCase()===ADMIN;
+ return <Planner key={session.user.id} session={session} lang={lang} swap={swap}/>}
+
+/* ---------- layout ---------- */
+const NAV=[['dashboard','Dashboard','LayoutDashboard'],['families','Family Registration','Home'],['participants','Participant Management','Users'],['activities','Event Activities','PartyPopper'],['schedule','Event Schedule','CalendarDays'],['rooms','Accommodation','BedDouble'],['meals','Food & Catering','Utensils'],['expenses','Budget & Expenses','Wallet'],['committee','AJK / PIC','HeartHandshake'],['tasks','Task Management','ListChecks'],['announcements','Announcements','Megaphone'],['reports','Reports & Analytics','PieChart'],['settings','Settings','Settings']];
+const initial=()=>({...seed,settings:{event:'Family Day',date:D,end:'2027-04-24',budget:6000}});
+
+function Planner({session,lang,swap}){
+ const {db,set,status,msg,retry,ver,flush,pending}=useCloud(session),[page,setPage]=useState(()=>NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard'),[more,setMore]=useState(false),[bell,setBell]=useState(false),[profile,setProfile]=useState(false);
+ 
+ useEffect(()=>{const h=()=>setPage(NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard');addEventListener('hashchange',h);return()=>removeEventListener('hashchange',h)},[]);
+ const logout=async()=>{await flush();if(!pending())await sb.auth.signOut()};
+ const go=p=>{location.hash=p;setPage(p);setMore(false);setBell(false);setProfile(false);scrollTo(0,0)};
+ const Item=({n,small,label})=>{const I=L[n[2]];return <button onClick={()=>go(n[0])} aria-current={page===n[0]?'page':undefined} className={(small?'flex flex-col items-center justify-center text-xs flex-1 min-w-0 min-h-[56px] ':'flex items-center gap-3 w-full px-3 py-2 text-left ')+'rounded-2xl font-bold transition hover:bg-blush '+(page===n[0]?'bg-pink':'')}><I size={small?26:19}/>{label||n[1]}</button>};
+ const title=NAV.find(n=>n[0]===page)[1];
+ if(!db)return <div className="p-8 text-center font-bold"><p>{msg||'Loading'}</p><button className="btn mt-3" onClick={retry}>Try again</button><button className="btn mt-3 ml-2 !bg-lav" onClick={logout}>Log out</button></div>;
+ return <div className="md:flex">
+  <aside className="hidden md:block w-64 shrink-0 sticky top-0 h-screen overflow-y-auto bg-white border-r-2 border-blush p-3"><div className="flex items-center gap-2 mb-3"><Pal size={48}/><div><b className="font-black leading-tight block">Family Day Anok Branok Alik Ja'tuh</b></div></div>{NAV.map(n=><Item key={n[0]} n={n}/>)}</aside>
+  <main className="app-main flex-1 min-w-0 p-4 md:p-6">
+   <header className="flex items-center gap-2 mb-4 sticky md:relative top-0 z-20 bg-cream py-2 md:py-0 md:mb-5"><div className="flex-1 min-w-0"><p className="md:hidden text-xs font-black">👨‍👩‍👧‍👦 Family Day Anok Branok Alik Ja'tuh</p><h1 className="text-lg md:text-2xl font-black leading-tight">{title}</h1></div>
+    <button aria-label={lang==='en'?'Tukar ke Bahasa Melayu':'Switch to English'} className="rounded-full bg-mint px-3 py-3 flex items-center gap-1 font-black text-sm" onClick={swap}><L.Globe size={20}/>{lang==='en'?'BM':'EN'}</button>
+    <button aria-label="Notifications" className="rounded-full bg-blush p-3 relative" onClick={()=>{setBell(!bell);setProfile(false)}}><L.Bell size={20}/>{db.announcements.length>0&&<span className="absolute -top-1 -right-1 bg-peach rounded-full text-xs px-1.5 font-black">{db.announcements.length}</span>}</button>
+    <button aria-label="Profile" className="rounded-full bg-lav p-1" onClick={()=>{setProfile(!profile);setBell(false)}}><Pal bear size={36}/></button>
+    {bell&&<div className="card absolute right-0 top-14 w-72 z-30">{db.announcements.slice(0,4).map(a=><button key={a.id} className="block text-left py-2" onClick={()=>go('announcements')}><b>{a.title}</b><p className="text-sm">{a.message}</p></button>)}</div>}
+    {profile&&<div className="card absolute right-0 top-14 z-30"><b className="break-all">{session.user.email}</b><p className="text-sm mb-2">{canEdit?'Admin':'View only'}</p><button className="btn !bg-lav mr-2" onClick={logout}>Log out</button><button className="btn" onClick={()=>go('settings')}>Open settings</button></div>}
+   </header>
+   {msg&&<div role="alert" className="card mb-4 font-bold">{msg} <button className="btn" onClick={retry}>Try again</button></div>}
+   {canEdit&&<p role="status" className="text-xs text-right h-4">{status}</p>}
+   {!canEdit&&PRIVATE.includes(page)?<div className="card text-center">This information is private. Only the admin can see it.</div>:page==='dashboard'?<Dashboard db={db} go={go}/>:page==='schedule'?<Schedule db={db}/>:page==='reports'?<Reports db={db}/>:page==='settings'?<Settings key={ver} db={db} set={set} logout={logout}/>:page==='expenses'?<Budget db={db} set={set}/>:<Module key={page} c={page} db={db} set={set}/>}
+  </main>
+  {more&&<div className="md:hidden fixed inset-0 z-30 bg-cocoa/40" onClick={()=>setMore(false)}><div className="absolute inset-x-0 overflow-y-auto bg-white rounded-t-[28px] p-4 max-h-[65vh]" style={{bottom:'calc(4.6rem + env(safe-area-inset-bottom,0px))'}} onClick={e=>e.stopPropagation()}><div className="grid grid-cols-3 gap-2">{NAV.filter((n,i)=>![0,1,3,9].includes(i)).map(n=>{const I=L[n[2]];return <button key={n[0]} onClick={()=>go(n[0])} aria-current={page===n[0]?'page':undefined} className={'flex flex-col items-center gap-1 rounded-3xl p-2 min-h-[84px] justify-center text-xs font-bold text-center leading-tight '+(page===n[0]?'bg-pink':'bg-blush')}><I size={28}/><span>{n[1]}</span></button>})}</div></div></div>}
+  <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-blush flex p-2" style={{paddingBottom:'calc(.5rem + env(safe-area-inset-bottom,0px))'}}>
+   {[[0,'Home'],[1,'Families'],[3,'Activities'],[9,'Tasks']].map(([i,l])=><Item key={l} small n={NAV[i]} label={l}/>)}
+   <button className="flex-1 flex flex-col items-center text-xs font-bold" aria-expanded={more} onClick={()=>setMore(!more)}><L.Menu size={19}/>More</button></nav>
+ </div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
