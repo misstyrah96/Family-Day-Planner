@@ -83,7 +83,7 @@ const repo={load(){try{const d=JSON.parse(localStorage.getItem(KEY).replaceAll('
 /* Firebase Auth will supply the signed-in user; the role decides who can edit */
 const SUPABASE_URL='https://mtspqcqqzzwgmugwtyxe.supabase.co';
 const SUPABASE_KEY='sb_publishable_N5hVDF3hytSwM-oklPYfpQ_bIviwDTj';
-const ADMIN='misstyrah960@gmail.com';
+const ADMIN='admin@gmail.com';
 /* accept only a browser-safe key: sb_publishable_... or the legacy anon key */
 const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch{return null}};
 const ready=SUPABASE_KEY.startsWith('sb_publishable_')||jwtRole(SUPABASE_KEY)==='anon';
