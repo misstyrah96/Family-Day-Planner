@@ -72,7 +72,7 @@ const mk=(c,rows)=>rows.map((r,i)=>({id:c+i,...Object.fromEntries(S[c].fields.ma
 const D='2027-04-23';
 const seed={
  families:mk('families',[['Ieka',4,3,350,'Paid'],['Pie',2,2,100,'Partial'],['Iwe',3,1,200,'Paid'],['Judin',2,3,0,'Unpaid']]),
- participants:mk('participants',[['Aiman Rahman','Ieka','Adult','','L','Long Sleeves'],['Lily Rahman','Ieka','Child','','S','Short Sleeves'],['Mei Tan','Pie','Adult','','M','Long Sleeves'],['Arun Kumar','Iwe','Child','','XS','Short Sleeves'],['Sara Iskandar','Judin','Adult','','M','Long Sleeves']]),
+ participants:mk('participants',[['Aiman Rahman','Ieka','Adult','','L','Long Sleeves'],['Lily Rahman','Ieka','Child','','S','Short Sleeves']]),
  activities:mk('activities',[['Opening & Breakfast','Welcome speech and morning meal',D,'08:30','09:30','Main Pavilion','Nadia','Confirmed'],['Treasure Hunt','Family teams follow clues around the garden',D,'10:00','11:30','Flower Garden','Hakim','Planned'],['Sack Race & Games','Friendly races for all ages',D,'14:30','16:00','Open Field','Priya','Planned'],['BBQ & Lucky Draw','Dinner, prizes and group photo',D,'19:30','22:00','Lakeside Deck','Nadia','Confirmed']]),
  rooms:mk('rooms',[['Bunny Chalet 1','Chalet','RM 250','Family Room',[],'RM 100','Paid'],['Teddy Chalet 2','Chalet','RM 200','Family Room',[],'RM 100','Unpaid'],['Daisy Room 3','Room','RM 120','Family Room',[],'RM 50','Unpaid']]),
  meals:mk('meals',[['Breakfast','Nasi lemak, fruit, milo',D,'08:30',60,'Dapur Ceria','Ordered'],['Lunch','Chicken rice, vegetable curry',D,'12:30',60,'Dapur Ceria','Planned'],['BBQ Dinner','Satay, corn, grilled fish',D,'19:30',65,'Smoky Bear BBQ','Planned']]),
@@ -162,7 +162,6 @@ function FamilyForm({init,db,onSave}){
   <p role="alert" className="font-bold text-sm">{err}</p><button className="btn w-full">Save family</button></form>}
 function Details({db}){
  const [id,setId]=useState('');const fam=db.families.find(x=>x.id===id);
- const loose=db.participants.filter(p=>!db.families.some(x=>x.familyName===p.family));
  const mem=fam?db.participants.filter(p=>p.family===fam.familyName):[],ids=mem.map(p=>p.id);
  const rooms=fam?db.rooms.filter(o=>idsOf(o).some(i=>ids.includes(i))||(o.category!=='Shared Room'&&famOf(o,db)?.id===fam.id)):[];
  const who=o=>idsOf(o).map(i=>db.participants.find(p=>p.id===i)).filter(Boolean);
@@ -177,8 +176,7 @@ function Details({db}){
    {box('02. Accommodation','bg-mint',rooms.length?rooms.map(o=><div key={o.id} className="rounded-2xl bg-cream p-3">{line('Room Name',o.room)}{line('Room Type',o.roomType)}{line('Room Category',o.category&&tr(o.category))}{line('Room Price',o.price)}{line('Room Assignment',o.category==='Shared Room'?who(o).filter(p=>p.family===fam.familyName).map(p=>p.name).join(', '):fam.familyName)}{o.category==='Shared Room'&&line('Sharing with',who(o).filter(p=>p.family!==fam.familyName).map(p=>p.name+' ('+p.family+')').join(', '))}{line('Depo Security Room (Refundable)',o.deposit)}{line('Deposit Payment Status',o.depositStatus&&tr(o.depositStatus))}</div>):none)}
    {box('03. T-shirt Details','bg-lav/60',mem.length?mem.map(m=>line(m.name,[m.shirt,m.shirtType&&tr(m.shirtType)].filter(Boolean).join(' · '),m.id)):none)}
    {box('04. Payment Information','bg-peach/60',<>{line('Registration Fee',total?rm(total)+' ('+months+' × '+rm(fee)+')':'')}{line('Room Payment Contribution','Not recorded')}{rooms.map(o=><React.Fragment key={o.id}>{line('Room Deposit',o.room+': '+(o.deposit||'-')+(o.depositStatus?' · '+tr(o.depositStatus):''))}</React.Fragment>)}{line('Other payments','None recorded')}{line('Total Amount',total?rm(total):'')}{line('Amount Paid',rm(paid))}{line('Outstanding Balance',total?rm(Math.max(0,total-paid)):'')}{line('Payment Status',fam.payment&&tr(fam.payment))}<p className="text-xs">Totals cover the registration fee only. Room price and deposit are shown separately.</p></>)}
-  </div>}
-  {loose.length>0&&<p className="card text-sm">Members not linked to a family: {loose.map(p=>p.name).join(', ')}</p>}</div>}
+  </div>}</div>}
 
 /* view only: payments are recorded per family, so no per-person figure is invented */
 function RoomPay({room,db}){
