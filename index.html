@@ -25,7 +25,8 @@ dd{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><p style="padding:2rem;text-align:center;font-weight:700">Loading… / Memuatkan…</p></div>
+<script>setTimeout(function(){var p=document.querySelector('#root>p[style]');if(p)p.textContent='The app could not start. Check your connection and reload. / Aplikasi tidak dapat dimulakan. Semak sambungan dan muat semula.'},12000)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script>window.react=React</script>
@@ -37,7 +38,7 @@ dd{min-width:0;overflow-wrap:anywhere}
 /** @jsxFrag React.Fragment */
 const {useState,useEffect}=React, L=window.LucideReact;
 let LANG='en';
-const M=Object.fromEntries(`Dashboard=Papan Pemuka|Family Registration=Pendaftaran Keluarga|Participant Management=Pengurusan Peserta|Event Activities=Aktiviti Acara|Event Schedule=Jadual Acara|Accommodation=Penginapan|Food & Catering=Makanan & Katering|Budget & Expenses=Bajet & Perbelanjaan|AJK / PIC=AJK / PIC|Task Management=Pengurusan Tugasan|Announcements=Pengumuman|Reports & Analytics=Laporan & Analisis|Settings=Tetapan|Home=Utama|Families=Keluarga|Activities=Aktiviti|Tasks=Tugasan|More=Lagi|Hello, Family Organizer!=Helo, Penganjur Keluarga!|Let’s make our Family Day memorable!=Jom jadikan Hari Keluarga kita penuh kenangan!|These dates have passed=Tarikh ini sudah berlalu|It’s Family Day! 🎉=Hari Keluarga sudah tiba! 🎉|Families registered=Keluarga berdaftar|Total participants=Jumlah peserta|Adults=Dewasa|Children=Kanak-kanak|Total budget=Jumlah bajet|Total expenses=Jumlah belanja|Total collection=Jumlah kutipan|Remaining balance (budget less expenses)=Baki (bajet tolak belanja)|Preparation progress:=Kemajuan persiapan:|Based on completed tasks.=Berdasarkan tugasan yang selesai.|Upcoming activities=Aktiviti akan datang|Recent registrations=Pendaftaran terkini|Announcements 💌=Pengumuman 💌|View activities=Lihat aktiviti|View families=Lihat keluarga|View announcements=Lihat pengumuman|people,=orang,|Spending by category=Belanja mengikut kategori|Budget health=Kedudukan bajet|Collection=Kutipan|Expenses=Perbelanjaan|of=daripada|Until=Hingga|at=di|. In charge:=. Penyelaras:|Participants by age group=Peserta mengikut umur|Family payments=Bayaran keluarga|Task status=Status tugasan|People per family=Ahli setiap keluarga|Adult=Dewasa|Child=Kanak-kanak|All=Semua|Paid=Dibayar|Partial=Separa|Unpaid=Belum bayar|Confirmed=Disahkan|Pending=Menunggu|Cancelled=Dibatalkan|Planned=Dirancang|Completed=Selesai|In Progress=Sedang berjalan|Available=Kosong|Assigned=Diperuntukkan|Checked In=Sudah daftar masuk|Ordered=Ditempah|Served=Dihidangkan|High=Tinggi|Medium=Sederhana|Low=Rendah|Important=Penting|Reminder=Peringatan|News=Berita|Venue=Tempat|Food=Makanan|Decoration=Hiasan|Games & Prizes=Permainan & Hadiah|Transport=Pengangkutan|Other=Lain-lain|Chairperson=Pengerusi|Treasurer=Bendahari|Secretary=Setiausaha|AJK Member=Ahli AJK|Family name=Nama keluarga|Head of family=Ketua keluarga|Contact number=Nombor telefon|Email address=Alamat e-mel|Registration date=Tarikh daftar|Amount paid (RM)=Jumlah dibayar (RM)|Payment status=Status bayaran|Registration status=Status pendaftaran|Name=Nama|Family=Keluarga|Age group=Kumpulan umur|T-shirt size=Saiz baju|Dietary note=Catatan pemakanan|Activity name=Nama aktiviti|Description=Keterangan|Event date=Tarikh acara|Start time=Masa mula|End time=Masa tamat|Location=Lokasi|Person in charge=Penyelaras|Activity status=Status aktiviti|Room=Bilik|Capacity=Kapasiti|Check-in=Daftar masuk|Status=Status|Meal=Hidangan|Date=Tarikh|Time=Masa|Servings=Bilangan hidangan|Caterer=Katerer|Category=Kategori|Amount (RM)=Jumlah (RM)|Payment date=Tarikh bayaran|Role=Jawatan|Responsibility=Tanggungjawab|Task name=Nama tugasan|Assigned to=Ditugaskan kepada|Priority=Keutamaan|Deadline=Tarikh akhir|Title=Tajuk|Message=Mesej|Type=Jenis|Not set=Belum ditetapkan|None=Tiada|View=Lihat|Edit=Sunting|Delete=Padam|Add=Tambah|Save=Simpan|Search=Cari|Filter=Tapis|Close=Tutup|will be removed.=akan dipadam.|Nothing here yet. Change the search or add a=Belum ada rekod. Ubah carian atau tambah|Event name=Nama acara|Event start date=Tarikh mula|Event end date=Tarikh tamat|Total budget (RM)=Jumlah bajet (RM)|Signed in as=Log masuk sebagai|). Data is stored in this browser only.=). Data disimpan dalam pelayar ini sahaja.|Save settings=Simpan tetapan|Settings saved=Tetapan disimpan|Restore sample data=Pulihkan data contoh|Notifications=Notifikasi|Profile=Profil|Role:=Peranan:|Open settings=Buka tetapan|family=keluarga|participant=peserta|activity=aktiviti|room=bilik|meal=hidangan|expense=perbelanjaan|member=ahli|task=tugasan|announcement=pengumuman|families=keluarga|participants=peserta|activities=aktiviti|rooms=bilik|meals=hidangan|expenses=perbelanjaan|committee=AJK|tasks=tugasan|announcements=pengumuman|Monthly payments=Bayaran bulanan|Expense list=Senarai perbelanjaan|Default monthly amount (RM)=Amaun bulanan asas (RM)|Monthly amount (RM)=Amaun sebulan (RM)|Family representative=Wakil keluarga|Total=Jumlah|Balance=Baki|Month name=Nama bulan|Edit month names=Sunting nama bulan|Total:=Jumlah:|Balance:=Baki:|Log in=Log masuk|Log out=Log keluar|Logging in=Sedang log masuk|Loading=Memuatkan|Password=Kata laluan|Show password=Tunjuk kata laluan|Hide password=Sembunyi kata laluan|Try again=Cuba lagi|Saving=Menyimpan|Saved=Disimpan|Private=Sulit|View only=Lihat sahaja|This information is private. Only the admin can see it.=Maklumat ini sulit. Hanya admin boleh melihatnya.|Wrong email or password. Please try again.=E-mel atau kata laluan salah. Sila cuba lagi.|Could not log in. Check your connection and try again.=Tidak dapat log masuk. Semak sambungan dan cuba lagi.|Could not load the latest data. Check your connection and try again.=Data terkini tidak dapat dimuatkan. Semak sambungan dan cuba lagi.|Your change is not saved yet. Check your connection and try again.=Perubahan belum disimpan. Semak sambungan dan cuba lagi.|Newer data was saved elsewhere, so your last change was not saved. Please redo it.=Data lebih baru telah disimpan di tempat lain. Sila buat perubahan terakhir sekali lagi.`.split('|').map(p=>p.split('=')));
+const M=Object.fromEntries(`Dashboard=Papan Pemuka|Family Registration=Pendaftaran Keluarga|Participant Management=Pengurusan Peserta|Event Activities=Aktiviti Acara|Event Schedule=Jadual Acara|Accommodation=Penginapan|Food & Catering=Makanan & Katering|Budget & Expenses=Bajet & Perbelanjaan|AJK / PIC=AJK / PIC|Task Management=Pengurusan Tugasan|Announcements=Pengumuman|Reports & Analytics=Laporan & Analisis|Settings=Tetapan|Home=Utama|Families=Keluarga|Activities=Aktiviti|Tasks=Tugasan|More=Lagi|Hello, Family Organizer!=Helo, Penganjur Keluarga!|Let’s make our Family Day memorable!=Jom jadikan Hari Keluarga kita penuh kenangan!|These dates have passed=Tarikh ini sudah berlalu|It’s Family Day! 🎉=Hari Keluarga sudah tiba! 🎉|Families registered=Keluarga berdaftar|Total participants=Jumlah peserta|Adults=Dewasa|Children=Kanak-kanak|Total budget=Jumlah bajet|Total expenses=Jumlah belanja|Total collection=Jumlah kutipan|Remaining balance (budget less expenses)=Baki (bajet tolak belanja)|Preparation progress:=Kemajuan persiapan:|Based on completed tasks.=Berdasarkan tugasan yang selesai.|Upcoming activities=Aktiviti akan datang|Recent registrations=Pendaftaran terkini|Announcements 💌=Pengumuman 💌|View activities=Lihat aktiviti|View families=Lihat keluarga|View announcements=Lihat pengumuman|people,=orang,|Spending by category=Belanja mengikut kategori|Budget health=Kedudukan bajet|Collection=Kutipan|Expenses=Perbelanjaan|of=daripada|Until=Hingga|at=di|. In charge:=. Penyelaras:|Participants by age group=Peserta mengikut umur|Family payments=Bayaran keluarga|Task status=Status tugasan|People per family=Ahli setiap keluarga|Adult=Dewasa|Child=Kanak-kanak|All=Semua|Paid=Dibayar|Partial=Separa|Unpaid=Belum bayar|Confirmed=Disahkan|Pending=Menunggu|Cancelled=Dibatalkan|Planned=Dirancang|Completed=Selesai|In Progress=Sedang berjalan|Available=Kosong|Assigned=Diperuntukkan|Checked In=Sudah daftar masuk|Ordered=Ditempah|Served=Dihidangkan|High=Tinggi|Medium=Sederhana|Low=Rendah|Important=Penting|Reminder=Peringatan|News=Berita|Venue=Tempat|Food=Makanan|Decoration=Hiasan|Games & Prizes=Permainan & Hadiah|Transport=Pengangkutan|Other=Lain-lain|Chairperson=Pengerusi|Treasurer=Bendahari|Secretary=Setiausaha|AJK Member=Ahli AJK|Family name=Nama keluarga|Nickname=Nama panggilan|Contact number=Nombor telefon|Email address=Alamat e-mel|Registration date=Tarikh daftar|Amount paid (RM)=Jumlah dibayar (RM)|Payment status=Status bayaran|Registration status=Status pendaftaran|Name=Nama|Family=Keluarga|Age group=Kumpulan umur|T-shirt size=Saiz baju|Dietary note=Catatan pemakanan|Activity name=Nama aktiviti|Description=Keterangan|Event date=Tarikh acara|Start time=Masa mula|End time=Masa tamat|Location=Lokasi|Person in charge=Penyelaras|Activity status=Status aktiviti|Room=Bilik|Capacity=Kapasiti|Check-in=Daftar masuk|Status=Status|Meal=Hidangan|Date=Tarikh|Time=Masa|Servings=Bilangan hidangan|Caterer=Katerer|Category=Kategori|Amount (RM)=Jumlah (RM)|Payment date=Tarikh bayaran|Role=Jawatan|Responsibility=Tanggungjawab|Task name=Nama tugasan|Assigned to=Ditugaskan kepada|Priority=Keutamaan|Deadline=Tarikh akhir|Title=Tajuk|Message=Mesej|Type=Jenis|Not set=Belum ditetapkan|None=Tiada|View=Lihat|Edit=Sunting|Delete=Padam|Add=Tambah|Save=Simpan|Search=Cari|Filter=Tapis|Close=Tutup|will be removed.=akan dipadam.|Nothing here yet. Change the search or add a=Belum ada rekod. Ubah carian atau tambah|Event name=Nama acara|Event start date=Tarikh mula|Event end date=Tarikh tamat|Total budget (RM)=Jumlah bajet (RM)|Signed in as=Log masuk sebagai|). Data is stored in this browser only.=). Data disimpan dalam pelayar ini sahaja.|Save settings=Simpan tetapan|Settings saved=Tetapan disimpan|Restore sample data=Pulihkan data contoh|Notifications=Notifikasi|Profile=Profil|Role:=Peranan:|Open settings=Buka tetapan|family=keluarga|participant=peserta|activity=aktiviti|room=bilik|meal=hidangan|expense=perbelanjaan|member=ahli|task=tugasan|announcement=pengumuman|families=keluarga|participants=peserta|activities=aktiviti|rooms=bilik|meals=hidangan|expenses=perbelanjaan|committee=AJK|tasks=tugasan|announcements=pengumuman|Monthly payments=Bayaran bulanan|Expense list=Senarai perbelanjaan|Default monthly amount (RM)=Amaun bulanan asas (RM)|Monthly amount (RM)=Amaun sebulan (RM)|Family representative=Wakil keluarga|Total=Jumlah|Balance=Baki|Month name=Nama bulan|No shared data is visible yet. The admin needs to log in once to publish it, and anon read access must be enabled.=Data kongsi belum kelihatan. Admin perlu log masuk sekali untuk menerbitkannya, dan akses baca anon mesti diaktifkan.|Supabase refused permission to read the data. Run anon-read.sql in Supabase.=Supabase menolak kebenaran membaca data. Jalankan anon-read.sql dalam Supabase.|The data table was not found in Supabase.=Jadual data tidak dijumpai dalam Supabase.|Supabase rejected the publishable key or session.=Supabase menolak kunci atau sesi.|Could not reach Supabase. Check your connection. Claude Preview may block this connection.=Supabase tidak dapat dihubungi. Semak sambungan. Claude Preview mungkin menyekat sambungan ini.|Supabase returned an error while loading data.=Supabase memulangkan ralat semasa memuatkan data.|Could not connect to Supabase. Check your connection and reload.=Tidak dapat bersambung ke Supabase. Semak sambungan dan muat semula.|Who is entering?=Siapa yang masuk?|Family member=Ahli keluarga|Log in to manage records=Log masuk untuk urus rekod|View only, no password=Lihat sahaja, tanpa kata laluan|Back=Kembali|Schedule=Jadual|View schedule=Lihat jadual|Dress code=Tema baju|Open map=Buka peta|Edit month names=Sunting nama bulan|Total:=Jumlah:|Balance:=Baki:|Log in=Log masuk|Log out=Log keluar|Logging in=Sedang log masuk|Loading=Memuatkan|Password=Kata laluan|Show password=Tunjuk kata laluan|Hide password=Sembunyi kata laluan|Try again=Cuba lagi|Saving=Menyimpan|Saved=Disimpan|Private=Sulit|View only=Lihat sahaja|This information is private. Only the admin can see it.=Maklumat ini sulit. Hanya admin boleh melihatnya.|Wrong email or password. Please try again.=E-mel atau kata laluan salah. Sila cuba lagi.|Could not log in. Check your connection and try again.=Tidak dapat log masuk. Semak sambungan dan cuba lagi.|Could not load the latest data. Check your connection and try again.=Data terkini tidak dapat dimuatkan. Semak sambungan dan cuba lagi.|Your change is not saved yet. Check your connection and try again.=Perubahan belum disimpan. Semak sambungan dan cuba lagi.|Newer data was saved elsewhere, so your last change was not saved. Please redo it.=Data lebih baru telah disimpan di tempat lain. Sila buat perubahan terakhir sekali lagi.`.split('|').map(p=>p.split('=')));
 const tr=s=>{if(Array.isArray(s))return s.map(tr);if(LANG==='en'||typeof s!=='string')return s;const k=s.trim();if(M[k])return s.replace(k,M[k]);const m=k.match(/^(Add|Edit|Delete|Search) (.+?)(\?)?$/);if(m)return M[m[1]]+' '+(M[m[2]]||m[2])+(m[3]||'');return s.replace('days to go','hari lagi')};
 const h=(type,props,...kids)=>{if(typeof type==='string'){props={...props};if(type==='option'&&props.value===undefined)props.value=kids[0];['aria-label','placeholder','title'].forEach(a=>{if(props[a])props[a]=tr(props[a])});kids=kids.map(tr)}return React.createElement(type,props,...kids)};
 const rm=n=>'RM '+Number(n||0).toLocaleString();
@@ -50,8 +51,8 @@ const sum=(a,k)=>a.reduce((s,x)=>s+Number(x[k]||0),0);
 const f=(k,l,t='text',o)=>({k,l,t,o});
 const PAY=['Paid','Partial','Unpaid'], TS=['Pending','In Progress','Completed'];
 const S={
- families:{one:'family',title:'familyName',status:'status',fields:[f('familyName','Family name'),f('head','Head of family'),f('phone','Contact number','tel'),f('email','Email address','email'),f('adults','Adults','number'),f('children','Children','number'),f('date','Registration date','date'),f('amount','Amount paid (RM)','number'),f('payment','Payment status','select',PAY),f('status','Registration status','select',['Confirmed','Pending','Cancelled'])]},
- participants:{one:'participant',title:'name',status:'type',fields:[f('name','Name'),f('family','Family','ref','families.familyName'),f('type','Age group','select',['Adult','Child']),f('shirt','T-shirt size','select',['XS','S','M','L','XL']),f('diet','Dietary note')]},
+ families:{one:'family',title:'familyName',status:'status',fields:[f('familyName','Nickname'),f('head','Family name'),f('adults','Adults','number'),f('children','Children','number'),f('date','Registration date','date'),f('amount','Amount paid (RM)','number'),f('payment','Payment status','select',PAY),f('status','Registration status','select',['Confirmed','Pending','Cancelled'])]},
+ participants:{one:'participant',title:'name',status:'type',fields:[f('name','Name'),f('family','Family','ref','families.familyName'),f('type','Age group','select',['Adult','Child']),f('shirt','T-shirt size','select',['XS','S','M','L','XL'])]},
  activities:{one:'activity',title:'name',status:'status',fields:[f('name','Activity name'),f('desc','Description'),f('date','Event date','date'),f('start','Start time','time'),f('end','End time','time'),f('location','Location'),f('pic','Person in charge','ref','committee.name'),f('status','Activity status','select',['Planned','Confirmed','Completed'])]},
  rooms:{one:'room',title:'room',status:'status',fields:[f('room','Room'),f('family','Family','ref','families.familyName'),f('beds','Capacity','number'),f('checkin','Check-in','date'),f('status','Status','select',['Available','Assigned','Checked In'])]},
  meals:{one:'meal',title:'meal',status:'status',fields:[f('meal','Meal'),f('menu','Menu'),f('date','Date','date'),f('time','Time','time'),f('pax','Servings','number'),f('vendor','Caterer'),f('status','Status','select',['Planned','Ordered','Served'])]},
@@ -65,7 +66,7 @@ const S={
 const mk=(c,rows)=>rows.map((r,i)=>({id:c+i,...Object.fromEntries(S[c].fields.map((x,j)=>[x.k,r[j]]))}));
 const D='2027-04-23';
 const seed={
- families:mk('families',[['Rahman Family','Aiman Rahman','000-111 2001','aiman@example.com',4,3,'2026-12-18',350,'Paid','Confirmed'],['Tan Family','Mei Tan','000-111 2002','mei@example.com',2,2,'2026-12-15',100,'Partial','Confirmed'],['Kumar Family','Devi Kumar','000-111 2003','devi@example.com',3,1,'2026-12-12',200,'Paid','Confirmed'],['Iskandar Family','Sara Iskandar','000-111 2004','sara@example.com',2,3,'2026-12-20',0,'Unpaid','Pending']]),
+ families:mk('families',[['Rahman Family','Aiman Rahman',4,3,'2026-12-18',350,'Paid','Confirmed'],['Tan Family','Mei Tan',2,2,'2026-12-15',100,'Partial','Confirmed'],['Kumar Family','Devi Kumar',3,1,'2026-12-12',200,'Paid','Confirmed'],['Iskandar Family','Sara Iskandar',2,3,'2026-12-20',0,'Unpaid','Pending']]),
  participants:mk('participants',[['Aiman Rahman','Rahman Family','Adult','L',''],['Lily Rahman','Rahman Family','Child','S','No nuts'],['Mei Tan','Tan Family','Adult','M','Vegetarian'],['Arun Kumar','Kumar Family','Child','XS',''],['Sara Iskandar','Iskandar Family','Adult','M','']]),
  activities:mk('activities',[['Opening & Breakfast','Welcome speech and morning meal',D,'08:30','09:30','Main Pavilion','Nadia','Confirmed'],['Treasure Hunt','Family teams follow clues around the garden',D,'10:00','11:30','Flower Garden','Hakim','Planned'],['Sack Race & Games','Friendly races for all ages',D,'14:30','16:00','Open Field','Priya','Planned'],['BBQ & Lucky Draw','Dinner, prizes and group photo',D,'19:30','22:00','Lakeside Deck','Nadia','Confirmed']]),
  rooms:mk('rooms',[['Bunny Chalet 1','Rahman Family',8,D,'Assigned'],['Teddy Chalet 2','Tan Family',4,D,'Assigned'],['Daisy Room 3','',5,D,'Available']]),
@@ -86,10 +87,13 @@ const ADMIN='misstyrah960@gmail.com';
 /* accept only a browser-safe key: sb_publishable_... or the legacy anon key */
 const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch{return null}};
 const ready=SUPABASE_KEY.startsWith('sb_publishable_')||jwtRole(SUPABASE_KEY)==='anon';
-const sb=ready?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+/* some previews forward fetch() through postMessage, which cannot clone a Headers object: send plain data */
+const plainFetch=(input,init={})=>window.fetch(String(input),{...init,headers:Object.fromEntries(new Headers(init.headers||{}))});
+const plainError=e=>({message:String(e?.message||e||''),code:String(e?.code||''),details:String(e?.details||'')});
+const sb=ready&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:plainFetch}}):null;
 let canEdit=false; /* display only: RLS is what enforces this */
-const PRIVATE=['families','participants','expenses'];
-const vis=x=>canEdit||!['phone','family'].includes(x.k);
+const PRIVATE=[]; /* every module page is viewable; editing needs admin */
+const vis=x=>canEdit||x.k!=='phone';
 
 /* ---------- art & shared pieces ---------- */
 const Family=({size})=><svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Cartoon family" stroke="#493B3D" strokeWidth="2" strokeLinejoin="round"><circle cx="50" cy="50" r="48" fill="#FFF9F5"/><path d="M50 20C36 11 41 2 50 9C59 2 64 11 50 20Z" fill="#F6A8C5"/>{[[26,42,13,'#A8DCCB'],[74,42,13,'#DCCDF5'],[40,62,10,'#FFC18F'],[64,66,9,'#F6A8C5']].map(([x,y,r,c])=><g key={x}><path d={`M${x-r} 92Q${x-r} ${y+r} ${x} ${y+r}Q${x+r} ${y+r} ${x+r} 92Z`} fill={c}/><circle cx={x} cy={y} r={r} fill="#FFE0C7"/><path d={`M${x-r} ${y-2}Q${x} ${y-r*1.7} ${x+r} ${y-2}Q${x} ${y-r*.6} ${x-r} ${y-2}Z`} fill="#493B3D"/><circle cx={x-r/3} cy={y+1} r="1"/><circle cx={x+r/3} cy={y+1} r="1"/><path d={`M${x-3} ${y+5}q3 3 6 0`} fill="none"/></g>)}</svg>;
@@ -143,17 +147,25 @@ const byTime=a=>[...a].sort((x,y)=>(x.date+x.start).localeCompare(y.date+y.start
 function Dashboard({db,go}){
  const t=totals(db), days=Math.max(0,Math.ceil((new Date(db.settings.date+'T00:00')-new Date())/864e5));
  return <div className="space-y-5">
-  <section className="rounded-[28px] p-5 sm:p-8 flex flex-wrap items-center gap-4 bg-gradient-to-br from-blush via-lav to-mint">
-   <div className="flex-1 min-w-[14rem]"><h2 className="text-2xl sm:text-4xl font-black">Hello, Family Organizer!</h2><p className="font-semibold mt-1">Let’s make our Family Day memorable!</p>
-   <div className="flex gap-3 mt-4 items-stretch">{[db.settings.date,db.settings.end].map((v,i)=>{const d=new Date(v+'T00:00'),p=o=>d.toLocaleDateString(LANG==='ms'?'ms-MY':'en-GB',o);return <div key={i} className={'w-28 sm:w-32 rounded-3xl bg-white overflow-hidden text-center shadow-lg '+(i?'rotate-2':'-rotate-2')}><div className={'py-1 font-black '+(i?'bg-peach':'bg-pink')}>{p({month:'long'})}</div><div className="text-4xl sm:text-5xl font-black leading-tight">{d.getDate()}</div><div className="text-sm font-bold">{p({weekday:'long'})}</div><div className="text-xs pb-2">{d.getFullYear()} 🌸</div></div>})}</div><p className="inline-block mt-3 bg-white rounded-full px-4 py-1 font-bold">{days>0?days+' days to go 💕':new Date(db.settings.end+'T23:59')<new Date()?'These dates have passed':'It’s Family Day! 🎉'}</p></div>
-   <svg className="w-36 sm:w-52 max-w-full mx-auto" viewBox="0 0 200 150" role="img" aria-label="Family Day" stroke="#493B3D" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"><circle cx="100" cy="26" r="16" fill="#FFC18F"/><path d="M32 62q-6 20 8 42M52 52q4 22-12 52M166 58q8 22-6 46" fill="none"/><ellipse cx="30" cy="42" rx="16" ry="20" fill="#F6A8C5"/><ellipse cx="56" cy="32" rx="16" ry="20" fill="#DCCDF5"/><ellipse cx="168" cy="38" rx="16" ry="20" fill="#F6A8C5"/><path d="M10 136Q100 112 190 136Q100 154 10 136Z" fill="#A8DCCB"/><path d="M45 134L105 55L165 134Z" fill="#FFF9F5"/><path d="M105 55L83 134H45ZM105 55L127 134H165Z" fill="#F6A8C5"/><path d="M105 55V42l18 6-18 6" fill="#FFC18F"/><path d="M105 122c-20-11-11-28 0-17 11-11 20 6 0 17Z" fill="#F6A8C5"/></svg></section>
+  <section className="rounded-[28px] overflow-hidden bg-white shadow-lg border-2 border-[#1F2A5C]">
+   <div className="bg-[#1F2A5C] text-white text-center px-4 pt-5 pb-8 relative">
+    <h2 className="text-2xl sm:text-4xl font-black">Hello, Family Organizer!</h2><p className="text-sm sm:text-base text-blush">Let’s make our Family Day memorable!</p>
+    <svg className="absolute bottom-0 inset-x-0 w-full h-5" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">{Array.from({length:12},(_,i)=><path key={i} d={`M${i*25} 0h25l-12.5 18Z`} fill={['#F6A8C5','#FFC18F','#A8DCCB','#DCCDF5'][i%4]}/>)}</svg></div>
+   {(()=>{const loc=LANG==='ms'?'ms-MY':'en-GB',x=new Date(db.settings.date+'T00:00'),y=new Date(db.settings.end+'T00:00'),m=d=>d.toLocaleDateString(loc,{month:'long',year:'numeric'}),w=d=>d.toLocaleDateString(loc,{weekday:'long'}),same=m(x)===m(y);
+    return <div className="text-center px-4 pt-4"><p className="text-6xl sm:text-7xl font-black text-[#1F2A5C]">{x.getDate()}<span className="text-pink"> – </span>{y.getDate()}</p><p className="text-xl font-black">{same?m(x):dmy(db.settings.date)+' – '+dmy(db.settings.end)}</p><p className="text-sm font-bold">{w(x)} & {w(y)}</p></div>})()}
+   <div className="grid sm:grid-cols-2 gap-3 p-4">
+    <a className="flex items-center gap-3 rounded-3xl bg-blush p-3" href="https://www.google.com/maps/search/?api=1&query=Asmikail+Villa+Kuala+Nerus+Terengganu" target="_blank" rel="noreferrer"><span className="rounded-full bg-white p-3 shrink-0"><L.MapPin size={26}/></span><span className="min-w-0"><b className="block">Asmikail Villa</b><span className="block text-sm">Kuala Nerus, Kuala Terengganu</span><span className="block text-xs font-bold underline">Open map</span></span></a>
+    <div className="flex items-center gap-3 rounded-3xl bg-lav p-3"><svg width="54" height="50" viewBox="0 0 54 50" className="shrink-0" aria-hidden="true"><path d="M17 3 3 12l6 12 6-3v26h24V21l6 3 6-12-14-9q-10 9-20 0Z" fill="#1F2A5C" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg><span><span className="block text-sm font-bold">Dress code</span><b className="block text-lg font-black text-[#1F2A5C]">Navy Blue</b></span></div>
+   </div>
+   <p className="text-center pb-4"><span className="inline-block rounded-full bg-peach px-5 py-1 font-black">{days>0?days+' days to go 💕':new Date(db.settings.end+'T23:59')<new Date()?'These dates have passed':'It’s Family Day! 🎉'}</span></p>
+  </section>
   <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
    <Stat icon="Home" label="Families registered" value={t.fam} c="bg-blush"/><Stat icon="Users" label="Total participants" value={t.a+t.k} c="bg-lav"/><Stat icon="User" label="Adults" value={t.a} c="bg-mint"/>
    <Stat icon="Baby" label="Children" value={t.k} c="bg-peach"/><Stat icon="PiggyBank" label="Total budget" value={canEdit?rm(db.settings.budget):'Private'} c="bg-mint"/><Stat icon="Receipt" label="Total expenses" value={canEdit?rm(t.exp):'Private'} c="bg-blush"/></div>
   <div className="card"><H>Preparation progress: {t.pct}% 👨‍👩‍👧‍👦</H><Bar pct={t.pct}/><p className="text-sm mt-2">Based on completed tasks.</p></div>
   <div className="grid lg:grid-cols-3 gap-4">
-   <div className="card"><H>Upcoming activities</H>{byTime(db.activities).filter(a=>a.status!=='Completed').slice(0,4).map(a=><div key={a.id} className="py-2 border-b border-blush"><div className="flex justify-between gap-2"><b>{a.name}</b><div><Badge v={a.status}/></div></div><p className="text-sm">{dmy(a.date)}, {a.start}, {a.location}</p></div>)}<button className="btn mt-3" onClick={()=>go('activities')}>View activities</button></div>
-   {canEdit&&<div className="card"><H>Recent registrations</H>{[...db.families].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(x=><div key={x.id} className="py-2 border-b border-blush flex justify-between gap-2"><div><b>{x.familyName}</b><p className="text-sm">{+x.adults+ +x.children} people, {dmy(x.date)}</p></div><div><Badge v={x.status}/></div></div>)}<button className="btn mt-3" onClick={()=>go('families')}>View families</button></div>}
+   <div className="card"><H>Upcoming activities</H>{byTime(db.activities).filter(a=>a.status!=='Completed').slice(0,4).map(a=><div key={a.id} className="py-2 border-b border-blush"><div className="flex justify-between gap-2"><b>{a.name}</b><div><Badge v={a.status}/></div></div><p className="text-sm">{dmy(a.date)}, {a.start}, {a.location}</p></div>)}<button className="btn mt-3" onClick={()=>go('schedule')}>View schedule</button></div>
+   <div className="card"><H>Recent registrations</H>{[...db.families].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(x=><div key={x.id} className="py-2 border-b border-blush flex justify-between gap-2"><div><b>{x.familyName}</b><p className="text-sm">{+x.adults+ +x.children} people, {dmy(x.date)}</p></div><div><Badge v={x.status}/></div></div>)}<button className="btn mt-3" onClick={()=>go('families')}>View families</button></div>
    <div className="card"><H>Announcements 💌</H>{db.announcements.slice(0,3).map(a=><div key={a.id} className="bg-cream rounded-2xl p-3 mb-2"><Badge v={a.kind}/><b className="block">{a.title}</b><p className="text-sm">{a.message}</p></div>)}<button className="btn" onClick={()=>go('announcements')}>View announcements</button></div>
   </div></div>}
 
@@ -178,7 +190,7 @@ function Pay({db,set}){
  const owed=x=>rm((names.length-Object.keys(x.months||{}).length)*(x.fee??0));
  return <>
   <div className="md:hidden space-y-3">
-   <details className="card"><summary className="font-bold py-2">Edit month names</summary><div className="grid grid-cols-2 gap-2 mt-2">{names.map((n,i)=><div key={i}>{monthInput(n,i)}</div>)}</div></details>
+   {canEdit&&<details className="card"><summary className="font-bold py-2">Edit month names</summary><div className="grid grid-cols-2 gap-2 mt-2">{names.map((n,i)=><div key={i}>{monthInput(n,i)}</div>)}</div></details>}
    {fams.map(x=><article key={x.id} className="card"><h3 className="font-black text-lg">{x.head}</h3><p className="text-sm">{x.familyName}</p>
     <label className="flex items-center justify-between gap-2 my-2 text-sm font-bold">Monthly amount (RM){rate(x)}</label>
     <div className="grid grid-cols-2 gap-2">{names.map((n,i)=><div key={i} className="text-center"><p className="text-xs font-bold truncate">{n}</p>{cell(x,n,i)}</div>)}</div>
@@ -188,13 +200,14 @@ function Pay({db,set}){
   <tbody>{fams.map(x=><tr key={x.id}><th className="sticky left-0 bg-white text-left">{x.head}<div className="text-xs font-normal">{x.familyName}</div></th><td>{rate(x)}</td>{names.map((n,i)=><td key={i}>{cell(x,n,i)}</td>)}<td className="font-black whitespace-nowrap">{paid(x)}</td><td className="whitespace-nowrap">{owed(x)}</td></tr>)}</tbody></table></div></div></>}
 function Budget({db,set}){
  const [tab,setTab]=useState('pay');
+ if(!canEdit)return <Pay db={db} set={set}/>;
  return <><Money db={db}/><div className="flex gap-2 mb-4">{[['pay','Monthly payments'],['list','Expense list']].map(([k,l])=><button key={k} aria-pressed={tab===k} className={'btn '+(tab===k?'':'!bg-blush')} onClick={()=>setTab(k)}>{l}</button>)}</div>{tab==='pay'?<Pay db={db} set={set}/>:<Module c="expenses" db={db} set={set}/>}</>}
 function Schedule({db}){return <div className="card">{byTime(db.activities).map(a=><div key={a.id} className="flex gap-3 py-3 border-b border-blush"><div className="w-24 shrink-0 font-black">{a.start}<p className="text-xs font-semibold">{dmy(a.date)}</p></div><div className="border-l-4 border-pink rounded pl-3 flex-1"><b>{a.name}</b> <Badge v={a.status}/><p className="text-sm">Until {a.end} at {a.location}. In charge: {a.pic||'Not set'}</p></div></div>)}</div>}
 
 function Reports({db}){
  const t=totals(db), group=(c,k)=>S[c].fields.find(x=>x.k===k).o.map(o=>[o,db[c].filter(r=>r[k]===o).length]);
  const chart=(title,data)=><div className="card space-y-2"><H>{title}</H>{data.map(([l,v])=><div key={l}><p className="text-sm font-bold">{l}: {v}</p><Bar pct={v/Math.max(1,...data.map(d=>d[1]))*100}/></div>)}</div>;
- return <div className="grid md:grid-cols-2 gap-4">{chart('Participants by age group',[['Adults',t.a],['Children',t.k]])}{canEdit&&chart('Family payments',group('families','payment'))}{chart('Task status',group('tasks','status'))}{canEdit&&chart('People per family',db.families.map(x=>[x.familyName,+x.adults+ +x.children]))}</div>}
+ return <div className="grid md:grid-cols-2 gap-4">{chart('Participants by age group',[['Adults',t.a],['Children',t.k]])}{chart('Family payments',group('families','payment'))}{chart('Task status',group('tasks','status'))}{chart('People per family',db.families.map(x=>[x.familyName,+x.adults+ +x.children]))}</div>}
 
 function Settings({db,set,logout}){
  const [v,setV]=useState(db.settings),[msg,setMsg]=useState('');
@@ -207,31 +220,42 @@ function Settings({db,set,logout}){
 const pick=(a,keys)=>(a||[]).map(r=>Object.fromEntries(['id',...keys].map(k=>[k,r[k]??''])));
 const keys=(c,hide=[])=>S[c].fields.map(x=>x.k).filter(k=>!hide.includes(k));
 const toPublic=db=>{const t=totals(db);return{
- settings:{event:db.settings.event,date:db.settings.date,end:db.settings.end},
+ settings:{event:db.settings.event,date:db.settings.date,end:db.settings.end,months:db.settings.months||MONTHS},
+ families:(db.families||[]).map(x=>({...pick([x],keys('families',['phone','email']))[0],fee:x.fee??'',months:x.months||{}})),
  summary:{fam:t.fam,a:t.a,k:t.k,pct:t.pct},
+ participants:pick(db.participants,keys('participants')),
  activities:pick(db.activities,keys('activities')),meals:pick(db.meals,keys('meals')),
- rooms:pick(db.rooms,keys('rooms',['family'])),committee:pick(db.committee,keys('committee',['phone'])),
+ rooms:pick(db.rooms,keys('rooms')),committee:pick(db.committee,keys('committee',['phone'])),
  tasks:pick(db.tasks,keys('tasks')),announcements:pick(db.announcements,keys('announcements'))}};
 const blankDb=()=>({...Object.fromEntries(Object.keys(S).map(k=>[k,[]])),settings:{event:'Family Day',date:D,end:'2027-04-24',budget:0}});
 
 function useCloud(session){
- const admin=session.user.email.toLowerCase()===ADMIN;
+ const admin=session?.user.email.toLowerCase()===ADMIN;
  const [db,setState]=useState(null),[status,setStatus]=useState(''),[msg,setMsg]=useState(''),[ver,setVer]=useState(0);
+ const [detail,setDetail]=useState('');
  const r=React.useRef({db:null,version:null,dirty:false,busy:false,seq:0,timer:null}).current;
  const show=d=>{r.db=d;setState(d)};
  const row=t=>sb.from(t).select('data,updated_at').eq('id','main').maybeSingle();
+ const fail=(table,{error,status})=>{
+  console.error('Supabase '+table+' read failed (HTTP '+status+')',plainError(error));
+  setDetail([table,status&&'HTTP '+status,error.code,error.message].filter(Boolean).join(' · '));
+  setMsg(error.code==='42501'?'Supabase refused permission to read the data. Run anon-read.sql in Supabase.':['42P01','PGRST205'].includes(error.code)?'The data table was not found in Supabase.':status===401?'Supabase rejected the publishable key or session.':!status?'Could not reach Supabase. Check your connection. Claude Preview may block this connection.':'Supabase returned an error while loading data.')};
  const load=async(force)=>{
   if(!force&&(r.dirty||r.busy))return;
   const n=++r.seq, res=await row(admin?'planner_private':'planner_public');
   if(n!==r.seq||(!force&&(r.dirty||r.busy)))return;
-  if(res.error){setMsg('Could not load the latest data. Check your connection and try again.');return}
+  if(res.error){fail(admin?'planner_private':'planner_public',res);
+   /* visitors still get in, with empty (never sample) data; admin stays blocked so nothing is overwritten */
+   if(!admin&&!r.db)show(blankDb());return}
   const data=res.data?.data;
   if(admin&&!data?.families){
    const pub=await row('planner_public');
    if(pub.error||Object.keys(pub.data?.data||{}).length){setMsg('Public data exists but private data is missing. Nothing was overwritten.');return}
    r.version=res.data?.updated_at??null; show(repo.load()||initial()); r.dirty=true; flush(); return}
   if(admin&&res.data.updated_at===r.version){setMsg('');return}
-  r.version=res.data?.updated_at??null; show({...blankDb(),...data}); setVer(v=>v+1); setMsg('')};
+  /* one-time republish so planner_public gets the new shared fields */
+  if(admin&&data.pubv!==3){r.version=res.data.updated_at;show({...blankDb(),...data,pubv:3});setVer(v=>v+1);r.dirty=true;flush();return}
+  r.version=res.data?.updated_at??null; show({...blankDb(),...data}); setVer(v=>v+1); setDetail(''); setMsg(!admin&&!data?'No shared data is visible yet. The admin needs to log in once to publish it, and anon read access must be enabled.':'')};
  const flush=async()=>{
   clearTimeout(r.timer);
   if(!admin||r.busy||!r.dirty)return;
@@ -240,9 +264,9 @@ function useCloud(session){
   r.busy=false;
   if(!error){r.version=data;setStatus('Saved');setMsg('');if(r.dirty)await flush()}
   else if(error.message.includes('STALE')){r.dirty=false;setStatus('');await load(true);setMsg('Newer data was saved elsewhere, so your last change was not saved. Please redo it.')}
-  else{r.dirty=true;setStatus('');setMsg('Your change is not saved yet. Check your connection and try again.')}};
+  else{console.error('Supabase save failed',plainError(error));r.dirty=true;setStatus('');setMsg('Your change is not saved yet. Check your connection and try again.')}};
  const set=(k,v)=>{if(!admin)return;show({...r.db,[k]:v});r.dirty=true;clearTimeout(r.timer);r.timer=setTimeout(flush,700)};
- const retry=()=>r.dirty?flush():load();
+ const retry=()=>{setMsg('');return r.dirty?flush():load()};
  useEffect(()=>{
   load();
   const back=()=>{if(document.visibilityState==='visible')retry()};
@@ -250,16 +274,16 @@ function useCloud(session){
   document.addEventListener('visibilitychange',back);addEventListener('online',back);addEventListener('beforeunload',leave);
   const ch=sb.channel('planner').on('postgres_changes',{event:'*',schema:'public',table:admin?'planner_private':'planner_public'},()=>load()).subscribe(st=>{if(st==='SUBSCRIBED')load()});
   return()=>{clearTimeout(r.timer);document.removeEventListener('visibilitychange',back);removeEventListener('online',back);removeEventListener('beforeunload',leave);sb.removeChannel(ch)}},[]);
- return{db,set,status,msg,retry,ver,flush,pending:()=>r.dirty||r.busy}}
+ return{db,set,status,msg,detail,retry,ver,flush,pending:()=>r.dirty||r.busy}}
 
 function Login({swap}){
  const [email,setE]=useState(''),[pw,setP]=useState(''),[see,setSee]=useState(false),[busy,setB]=useState(false),[err,setErr]=useState('');
  const go=async e=>{e.preventDefault();setB(true);setErr('');
   const {error}=await sb.auth.signInWithPassword({email:email.trim(),password:pw});
-  if(error){setErr(error.message.includes('Invalid login')?'Wrong email or password. Please try again.':'Could not log in. Check your connection and try again.');setB(false)}};
+  if(error){console.error('Supabase login failed',plainError(error));setErr(error.message.includes('Invalid login')?'Wrong email or password. Please try again.':'Could not log in. Check your connection and try again.');setB(false)}};
  return <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blush via-lav to-mint"><form className="card w-full max-w-sm space-y-3" onSubmit={go}>
   <div className="flex justify-center items-end"><Pal/><Pal bear/></div>
-  <h1 className="text-2xl font-black text-center">Family Day Anok Branok Alik Ja'tuh</h1>
+  <h1 className="font-black text-center leading-tight"><span className="block whitespace-nowrap text-3xl">Family Day</span><span className="block whitespace-nowrap text-xl">Anok Branok Alik Ja'tuh</span></h1>
   <label className="block font-bold">Email address<input className="inp" type="email" autoComplete="username" required value={email} onChange={e=>setE(e.target.value)}/></label>
   <label className="block font-bold">Password<div className="flex gap-2"><input className="inp" type={see?'text':'password'} autoComplete="current-password" required value={pw} onChange={e=>setP(e.target.value)}/><button type="button" className="btn !bg-blush" aria-label={see?'Hide password':'Show password'} onClick={()=>setSee(!see)}>{see?<L.EyeOff size={18}/>:<L.Eye size={18}/>}</button></div></label>
   {!ready&&<p role="alert">The app is not configured yet: add the publishable key.</p>}
@@ -267,47 +291,59 @@ function Login({swap}){
   <button className="btn w-full" disabled={busy||!ready}>{busy?<span className="inline-flex gap-2"><L.Loader2 size={20} className="animate-spin"/>Logging in</span>:'Log in'}</button>
   <button type="button" className="w-full font-bold text-sm" onClick={swap}>{LANG==='en'?'Bahasa Melayu':'English'}</button></form></div>}
 
+function Choose({admin,guest,swap}){
+ const card='w-full flex items-center gap-3 rounded-3xl p-4 text-left min-h-[88px] transition hover:-translate-y-1 ';
+ return <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blush via-lav to-mint"><div className="card w-full max-w-sm space-y-3">
+  <h1 className="font-black text-center leading-tight"><span className="block whitespace-nowrap text-3xl">Family Day</span><span className="block whitespace-nowrap text-xl">Anok Branok Alik Ja'tuh</span></h1>
+  <p className="text-center font-bold">Who is entering?</p>
+  <button className={card+'bg-pink'} onClick={admin}><span className="rounded-full bg-white border-2 border-cocoa w-[60px] h-[60px] shrink-0 flex items-center justify-center" aria-hidden="true"><L.ShieldCheck size={34}/></span><span><b className="block text-xl font-black">Admin</b><span className="text-sm">Log in to manage records</span></span></button>
+  <button className={card+'bg-mint'} onClick={guest}><Pal size={60}/><span><b className="block text-xl font-black">Family member</b><span className="text-sm">View only, no password</span></span></button>
+  {!sb&&<p role="alert" className="font-bold text-sm">{ready?'Could not connect to Supabase. Check your connection and reload.':'The app is not configured yet: add the publishable key.'}</p>}
+  <button className="w-full font-bold text-sm min-h-[44px]" onClick={swap}>{LANG==='en'?'Bahasa Melayu':'English'}</button></div></div>}
+
 function App(){
- const [session,setS]=useState(undefined),[lang,setLang]=useState(()=>{try{return localStorage.getItem('olfd-lang')||'en'}catch{return 'en'}});
+ const [session,setS]=useState(undefined),[role,setRole]=useState(null),[lang,setLang]=useState(()=>{try{return localStorage.getItem('olfd-lang')||'en'}catch{return 'en'}});
  LANG=lang;
  const swap=()=>{const n=lang==='en'?'ms':'en';setLang(n);try{localStorage.setItem('olfd-lang',n)}catch{}};
  useEffect(()=>{if(!sb){setS(null);return}
-  const {data}=sb.auth.onAuthStateChange((_,s)=>setS(s));return()=>data.subscription.unsubscribe()},[]);
+  const {data}=sb.auth.onAuthStateChange((e,s)=>{setS(s);if(e==='SIGNED_OUT')setRole(null)});return()=>data.subscription.unsubscribe()},[]);
  if(session===undefined)return <p className="p-8 text-center font-bold">Loading</p>;
- if(!session)return <Login swap={swap}/>;
- canEdit=session.user.email.toLowerCase()===ADMIN;
- return <Planner key={session.user.id} session={session} lang={lang} swap={swap}/>}
+ canEdit=session?.user.email.toLowerCase()===ADMIN;
+ if(session)return <Planner key={session.user.id} session={session} lang={lang} swap={swap}/>;
+ if(role==='guest'&&sb)return <Planner key="guest" session={null} exit={()=>setRole(null)} lang={lang} swap={swap}/>;
+ if(role==='admin')return <><Login swap={swap}/><button className="btn fixed left-3 top-3" onClick={()=>setRole(null)}>Back</button></>;
+ return <Choose admin={()=>setRole('admin')} guest={()=>setRole('guest')} swap={swap}/>}
 
 /* ---------- layout ---------- */
-const NAV=[['dashboard','Dashboard','LayoutDashboard'],['families','Family Registration','Home'],['participants','Participant Management','Users'],['activities','Event Activities','PartyPopper'],['schedule','Event Schedule','CalendarDays'],['rooms','Accommodation','BedDouble'],['meals','Food & Catering','Utensils'],['expenses','Budget & Expenses','Wallet'],['committee','AJK / PIC','HeartHandshake'],['tasks','Task Management','ListChecks'],['announcements','Announcements','Megaphone'],['reports','Reports & Analytics','PieChart'],['settings','Settings','Settings']];
+const NAV=[['dashboard','Dashboard','LayoutDashboard'],['families','Family Registration','Home'],['participants','Participant Management','Users'],['schedule','Event Schedule','CalendarDays'],['rooms','Accommodation','BedDouble'],['meals','Food & Catering','Utensils'],['expenses','Budget & Expenses','Wallet'],['committee','AJK / PIC','HeartHandshake'],['tasks','Task Management','ListChecks'],['announcements','Announcements','Megaphone'],['reports','Reports & Analytics','PieChart'],['settings','Settings','Settings']];
 const initial=()=>({...seed,settings:{event:'Family Day',date:D,end:'2027-04-24',budget:6000}});
 
-function Planner({session,lang,swap}){
- const {db,set,status,msg,retry,ver,flush,pending}=useCloud(session),[page,setPage]=useState(()=>NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard'),[more,setMore]=useState(false),[bell,setBell]=useState(false),[profile,setProfile]=useState(false);
+function Planner({session,exit,lang,swap}){
+ const {db,set,status,msg,detail,retry,ver,flush,pending}=useCloud(session),[page,setPage]=useState(()=>NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard'),[more,setMore]=useState(false),[bell,setBell]=useState(false),[profile,setProfile]=useState(false);
  
  useEffect(()=>{const h=()=>setPage(NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):'dashboard');addEventListener('hashchange',h);return()=>removeEventListener('hashchange',h)},[]);
- const logout=async()=>{await flush();if(!pending())await sb.auth.signOut()};
+ const logout=async()=>{if(!session){exit();return}await flush();if(!pending())await sb.auth.signOut()};
  const go=p=>{location.hash=p;setPage(p);setMore(false);setBell(false);setProfile(false);scrollTo(0,0)};
  const Item=({n,small,label})=>{const I=L[n[2]];return <button onClick={()=>go(n[0])} aria-current={page===n[0]?'page':undefined} className={(small?'flex flex-col items-center justify-center text-xs flex-1 min-w-0 min-h-[56px] ':'flex items-center gap-3 w-full px-3 py-2 text-left ')+'rounded-2xl font-bold transition hover:bg-blush '+(page===n[0]?'bg-pink':'')}><I size={small?26:19}/>{label||n[1]}</button>};
  const title=NAV.find(n=>n[0]===page)[1];
- if(!db)return <div className="p-8 text-center font-bold"><p>{msg||'Loading'}</p><button className="btn mt-3" onClick={retry}>Try again</button><button className="btn mt-3 ml-2 !bg-lav" onClick={logout}>Log out</button></div>;
+ if(!db)return <div className="min-h-screen flex items-center justify-center p-4"><div className="card w-full max-w-sm text-center space-y-3"><div className="flex justify-center"><Pal size={90}/></div><p role="alert" className="font-bold">{msg||'Loading'}</p>{msg&&<p className="text-xs break-words">{detail}</p>}{msg&&<button className="btn w-full" onClick={retry}>Try again</button>}<button className="btn w-full !bg-lav" onClick={logout}>{session?'Log out':'Back'}</button></div></div>;
  return <div className="md:flex">
-  <aside className="hidden md:block w-64 shrink-0 sticky top-0 h-screen overflow-y-auto bg-white border-r-2 border-blush p-3"><div className="flex items-center gap-2 mb-3"><Pal size={48}/><div><b className="font-black leading-tight block">Family Day Anok Branok Alik Ja'tuh</b></div></div>{NAV.map(n=><Item key={n[0]} n={n}/>)}</aside>
+  <aside className="hidden md:block w-64 shrink-0 sticky top-0 h-screen overflow-y-auto bg-white border-r-2 border-blush p-3"><div className="flex items-center gap-2 mb-3"><Pal size={48}/><div><b className="font-black leading-tight block"><span className="block whitespace-nowrap text-base">Family Day</span><span className="block whitespace-nowrap text-xs">Anok Branok Alik Ja'tuh</span></b></div></div>{NAV.map(n=><Item key={n[0]} n={n}/>)}</aside>
   <main className="app-main flex-1 min-w-0 p-4 md:p-6">
-   <header className="flex items-center gap-2 mb-4 sticky md:relative top-0 z-20 bg-cream py-2 md:py-0 md:mb-5"><div className="flex-1 min-w-0"><p className="md:hidden text-xs font-black">👨‍👩‍👧‍👦 Family Day Anok Branok Alik Ja'tuh</p><h1 className="text-lg md:text-2xl font-black leading-tight">{title}</h1></div>
+   <header className="flex items-center gap-2 mb-4 sticky md:relative top-0 z-20 bg-cream py-2 md:py-0 md:mb-5"><div className="flex-1 min-w-0"><p className="md:hidden text-xs font-black"><span className="block whitespace-nowrap text-xs">Family Day</span><span className="block whitespace-nowrap text-[11px]">Anok Branok Alik Ja'tuh</span></p><h1 className="text-lg md:text-2xl font-black leading-tight">{title}</h1></div>
     <button aria-label={lang==='en'?'Tukar ke Bahasa Melayu':'Switch to English'} className="rounded-full bg-mint px-3 py-3 flex items-center gap-1 font-black text-sm" onClick={swap}><L.Globe size={20}/>{lang==='en'?'BM':'EN'}</button>
     <button aria-label="Notifications" className="rounded-full bg-blush p-3 relative" onClick={()=>{setBell(!bell);setProfile(false)}}><L.Bell size={20}/>{db.announcements.length>0&&<span className="absolute -top-1 -right-1 bg-peach rounded-full text-xs px-1.5 font-black">{db.announcements.length}</span>}</button>
     <button aria-label="Profile" className="rounded-full bg-lav p-1" onClick={()=>{setProfile(!profile);setBell(false)}}><Pal bear size={36}/></button>
     {bell&&<div className="card absolute right-0 top-14 w-72 z-30">{db.announcements.slice(0,4).map(a=><button key={a.id} className="block text-left py-2" onClick={()=>go('announcements')}><b>{a.title}</b><p className="text-sm">{a.message}</p></button>)}</div>}
-    {profile&&<div className="card absolute right-0 top-14 z-30"><b className="break-all">{session.user.email}</b><p className="text-sm mb-2">{canEdit?'Admin':'View only'}</p><button className="btn !bg-lav mr-2" onClick={logout}>Log out</button><button className="btn" onClick={()=>go('settings')}>Open settings</button></div>}
+    {profile&&<div className="card absolute right-0 top-14 z-30"><b className="break-all">{session?session.user.email:'Family member'}</b><p className="text-sm mb-2">{canEdit?'Admin':'View only'}</p><button className="btn !bg-lav mr-2" onClick={logout}>Log out</button><button className="btn" onClick={()=>go('settings')}>Open settings</button></div>}
    </header>
-   {msg&&<div role="alert" className="card mb-4 font-bold">{msg} <button className="btn" onClick={retry}>Try again</button></div>}
+   {msg&&<div role="alert" className="card mb-4 font-bold">{msg} <button className="btn" onClick={retry}>Try again</button>{!session&&<button className="btn ml-2 !bg-lav" onClick={exit}>Back</button>}<p className="text-xs font-normal break-words mt-1">{detail}</p></div>}
    {canEdit&&<p role="status" className="text-xs text-right h-4">{status}</p>}
    {!canEdit&&PRIVATE.includes(page)?<div className="card text-center">This information is private. Only the admin can see it.</div>:page==='dashboard'?<Dashboard db={db} go={go}/>:page==='schedule'?<Schedule db={db}/>:page==='reports'?<Reports db={db}/>:page==='settings'?<Settings key={ver} db={db} set={set} logout={logout}/>:page==='expenses'?<Budget db={db} set={set}/>:<Module key={page} c={page} db={db} set={set}/>}
   </main>
-  {more&&<div className="md:hidden fixed inset-0 z-30 bg-cocoa/40" onClick={()=>setMore(false)}><div className="absolute inset-x-0 overflow-y-auto bg-white rounded-t-[28px] p-4 max-h-[65vh]" style={{bottom:'calc(4.6rem + env(safe-area-inset-bottom,0px))'}} onClick={e=>e.stopPropagation()}><div className="grid grid-cols-3 gap-2">{NAV.filter((n,i)=>![0,1,3,9].includes(i)).map(n=>{const I=L[n[2]];return <button key={n[0]} onClick={()=>go(n[0])} aria-current={page===n[0]?'page':undefined} className={'flex flex-col items-center gap-1 rounded-3xl p-2 min-h-[84px] justify-center text-xs font-bold text-center leading-tight '+(page===n[0]?'bg-pink':'bg-blush')}><I size={28}/><span>{n[1]}</span></button>})}</div></div></div>}
+  {more&&<div className="md:hidden fixed inset-0 z-30 bg-cocoa/40" onClick={()=>setMore(false)}><div className="absolute inset-x-0 overflow-y-auto bg-white rounded-t-[28px] p-4 max-h-[65vh]" style={{bottom:'calc(4.6rem + env(safe-area-inset-bottom,0px))'}} onClick={e=>e.stopPropagation()}><div className="grid grid-cols-3 gap-2">{NAV.filter((n,i)=>![0,1,3,8].includes(i)).map(n=>{const I=L[n[2]];return <button key={n[0]} onClick={()=>go(n[0])} aria-current={page===n[0]?'page':undefined} className={'flex flex-col items-center gap-1 rounded-3xl p-2 min-h-[84px] justify-center text-xs font-bold text-center leading-tight '+(page===n[0]?'bg-pink':'bg-blush')}><I size={28}/><span>{n[1]}</span></button>})}</div></div></div>}
   <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-blush flex p-2" style={{paddingBottom:'calc(.5rem + env(safe-area-inset-bottom,0px))'}}>
-   {[[0,'Home'],[1,'Families'],[3,'Activities'],[9,'Tasks']].map(([i,l])=><Item key={l} small n={NAV[i]} label={l}/>)}
+   {[[0,'Home'],[1,'Families'],[3,'Schedule'],[8,'Tasks']].map(([i,l])=><Item key={l} small n={NAV[i]} label={l}/>)}
    <button className="flex-1 flex flex-col items-center text-xs font-bold" aria-expanded={more} onClick={()=>setMore(!more)}><L.Menu size={19}/>More</button></nav>
  </div>}
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
