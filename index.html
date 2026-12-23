@@ -126,10 +126,11 @@ const link=(db,k)=>{
 function AssignField({room,db,onChange}){
  const people=db.participants,ids=idsOf(room),by=id=>people.find(p=>p.id===id),cat=room.category;
  const taken=db.rooms.filter(o=>o.id!==room.id).flatMap(idsOf),own=idsOf(db.rooms.find(o=>o.id===room.id)||{});
- const ok=p=>p.family&&!taken.includes(p.id)&&(!p.category||p.category===cat||own.includes(p.id));
+ const ok=p=>isLinked(db,p)&&!taken.includes(p.id)&&(!p.category||p.category===cat||own.includes(p.id));
  const pick=(label,value,list,change)=><label className="text-sm font-bold min-w-0">{label}<select className="inp" value={value} onChange={e=>change(e.target.value)}><option value="">Choose a member</option>{list.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>;
  if(!cat)return <p className="sm:col-span-2 text-sm">Choose a room category first</p>;
- if(cat==='Shared Room')return <div className="sm:col-span-2 grid sm:grid-cols-2 gap-3">{[0,1].map(i=>{const other=by(ids[1-i]);return <React.Fragment key={i}>{pick('Assigned To: Member '+(i+1),ids[i]||'',people.filter(p=>ok(p)&&p.id!==other?.id&&p.family!==other?.family),v=>{const n=[ids[0]||'',ids[1]||''];n[i]=v;onChange(n.filter(Boolean))})}</React.Fragment>})}</div>;
+ const sel=ids.filter(id=>isLinked(db,by(id)));
+ if(cat==='Shared Room')return <div className="sm:col-span-2 grid sm:grid-cols-2 gap-3">{[0,1].map(i=>{const other=by(sel[1-i]);return <React.Fragment key={i}>{pick('Assigned To: Member '+(i+1),sel[i]||'',people.filter(p=>ok(p)&&p.id!==other?.id&&p.family!==other?.family),v=>{const n=[sel[0]||'',sel[1]||''];n[i]=v;onChange(n.filter(Boolean))})}</React.Fragment>})}</div>;
  const fam=famOf(room,db);
  return <label className="sm:col-span-2 text-sm font-bold">Assigned To<select className="inp" value={fam?.id||''} onChange={e=>{const f=db.families.find(x=>x.id===e.target.value);onChange(ids.filter(id=>by(id)?.family===f?.familyName),{familyId:f?.id||'',family:f?.familyName||''})}}><option value="">Please Select</option>{db.families.map(f=><option key={f.id} value={f.id}>{f.familyName}</option>)}</select></label>}
 
@@ -178,6 +179,8 @@ function Details({db}){
    {box('04. Payment Information','bg-peach/60',<>{line('Registration Fee',total?rm(total)+' ('+months+' × '+rm(fee)+')':'')}{line('Room Payment Contribution','Not recorded')}{rooms.map(o=><React.Fragment key={o.id}>{line('Room Deposit',o.room+': '+(o.deposit||'-')+(o.depositStatus?' · '+tr(o.depositStatus):''))}</React.Fragment>)}{line('Other payments','None recorded')}{line('Total Amount',total?rm(total):'')}{line('Amount Paid',rm(paid))}{line('Outstanding Balance',total?rm(Math.max(0,total-paid)):'')}{line('Payment Status',fam.payment&&tr(fam.payment))}<p className="text-xs">Totals cover the registration fee only. Room price and deposit are shown separately.</p></>)}
   </div>}</div>}
 
+/* a member is valid only if their family exactly matches an existing Family Representative */
+const isLinked=(db,p)=>!!p&&db.families.some(f=>f.familyName===p.family);
 /* view only: payments are recorded per family, so no per-person figure is invented */
 function RoomPay({room,db}){
  const line=(l,v)=><p key={l} className="flex justify-between gap-3 border-b border-blush py-1 text-sm"><span>{l}</span><b className="text-right">{v||'Not set'}</b></p>;
@@ -197,7 +200,7 @@ function Module({c,db,set,query}){
  const size=r=>(+r.adults||0)+(+r.children||0);
  const rows=c==='families'?[...found].sort((a,b)=>size(b)-size(a)):c==='rooms'?[...found].sort((a,b)=>!a.roomType-!b.roomType||String(a.roomType||'').localeCompare(String(b.roomType||''),undefined,{numeric:true,sensitivity:'base'})):found;
  const show=(x,r)=>x.t==='assign'?names(r)||(r.family?r.family+' (previous)':'Not set'):x.t==='date'&&r[x.k]?dmy(r[x.k]):x.k==='amount'?rm(r[x.k]):r[x.k]===''||r[x.k]==null?'Not set':r[x.k];
- const submit=e=>{e.preventDefault();const r={...modal.r};set(c,r.id?db[c].map(o=>o.id===r.id?r:o):[{...r,id:c+Date.now()},...db[c]]);setM(null)};
+ const submit=e=>{e.preventDefault();const r={...modal.r};if(c==='rooms'&&r.category==='Shared Room')r.members=idsOf(r).filter(id=>isLinked(db,db.participants.find(p=>p.id===id)));set(c,r.id?db[c].map(o=>o.id===r.id?r:o):[{...r,id:c+Date.now()},...db[c]]);setM(null)};
  const blank=()=>Object.fromEntries(s.fields.map(x=>[x.k,x.t==='select'?x.d??x.o[0]:x.t==='number'?0:x.t==='date'?D:x.t==='assign'?[]:'']));
  const acts=r=><div className="flex gap-1 justify-end">{[['Eye','View','view'],['Pencil','Edit','form'],['Trash2','Delete','del'],...(c==='rooms'&&r.category==='Shared Room'?[['Wallet','View Payment','pay']]:[])].map(([i,l,m])=>{const I=L[i];return(m==='view'||canEdit)&&<button key={m} title={l} aria-label={l} className="rounded-full bg-blush p-3 md:p-2 hover:bg-pink" onClick={()=>setM({mode:m,r:{...r}})}><I size={16}/></button>})}</div>;
  return <div className="space-y-4">
