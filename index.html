@@ -324,12 +324,10 @@ function Module({c,db,set,save,query}){
    {acts(r)}
   </article>)}</div>}
   {modal&&<Modal keep={modal.mode==='pay'} close={()=>setM(null)} title={{view:modal.r[s.title],pay:'Payment Details',del:'Delete '+s.one+'?',form:(modal.r.id?'Edit ':'Add ')+s.one}[modal.mode]}>
-   {modal.mode==='view'&&c!=='families'&&c!=='rooms'&&s.fields.filter(vis).map(x=><React.Fragment key={x.k}>{x.sec&&<Sec>{x.sec}</Sec>}<p className="py-1 border-b border-blush"><b>{x.l}:</b> {show(x,modal.r)}</p></React.Fragment>)}
-   {modal.mode==='del'&&<div><p className="mb-4">{modal.r[s.title]} will be removed.</p><button className="btn" onClick={()=>{set(c,db[c].filter(o=>o.id!==modal.r.id));setM(null)}}>Delete {s.one}</button></div>}
-   {modal.mode==='form'&&c==='families'&&<FamilyForm init={modal.r} db={db} onSave={p=>{set(null,p);setM(null)}} onBack={()=>setM(null)}/>}
-   {modal.mode==='view'&&(c==='families'||c==='rooms')&&<div className="rounded-3xl bg-cream border-2 border-blush px-3">{(c==='families'
+   {modal.mode==='view'&&<div className="rounded-3xl bg-cream border-2 border-blush px-3">{(c==='families'
      ?[...s.fields.filter(x=>x.k!=='amount'&&x.k!=='payment').map(x=>[x.l,show(x,modal.r)]),['Family Members',db.participants.filter(p=>p.family===modal.r.familyName).map(p=><span key={p.id} className="block">{p.name}</span>)]]
-     :[...s.fields.filter(x=>!x.k.startsWith('deposit')).map(x=>[x.l,show(x,modal.r)]),...(canEdit?roomRows(modal.r,db):[])]
+     :c==='rooms'?[...s.fields.filter(x=>!x.k.startsWith('deposit')).map(x=>[x.l,show(x,modal.r)]),...(canEdit?roomRows(modal.r,db):[])]
+     :s.fields.filter(vis).map(x=>[x.l,show(x,modal.r)])
     ).map(([l,v])=><div key={l} className="grid grid-cols-[8.5rem_0.75rem_minmax(0,1fr)] gap-1 py-2 border-b border-blush text-sm"><b>{l}</b><b>:</b><div className="break-words">{Array.isArray(v)&&!v.length?'None':v}</div></div>)}</div>}
    {modal.mode==='pay'&&<RoomPay key={modal.r.id} room={modal.r} db={db} save={save}/>}
    {modal.mode==='form'&&c!=='families'&&<form onSubmit={submit} className="grid sm:grid-cols-2 gap-3">{s.fields.filter(x=>!(c==='rooms'&&x.k.startsWith('deposit'))).map((x,i)=>{if(x.k==='ingredients')return <Ingredients key={x.k} items={modal.r.ingredients||[]} db={db} onChange={v=>setM({...modal,r:{...modal.r,ingredients:v}})}/>;if(x.t==='list')return <ShopList key={x.k} title={x.l} food={x.k==='food'} items={modal.r[x.k]||[]} onChange={v=>setM({...modal,r:{...modal.r,[x.k]:v}})}/>;if(x.t==='assign')return <AssignField key={x.k} room={modal.r} db={db} onChange={(v,more)=>setM({...modal,r:{...modal.r,members:v,...more}})}/>;const p={disabled:c==='shopping'&&(x.k==='estimate'||x.k==='actual')&&modal.r.status==='Bawa dari rumah',className:'inp',value:modal.r[x.k]??'',required:i===0||x.k===s.title,onChange:e=>{const n={...modal.r,[x.k]:e.target.value};if(c==='rooms'&&x.k==='category')n.members=validIds(n.category,db.participants,idsOf(n));setM({...modal,r:n})}};
