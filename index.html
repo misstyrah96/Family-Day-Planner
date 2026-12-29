@@ -387,6 +387,8 @@ function Pay({db,set}){
   <select className="w-full rounded-lg bg-white px-1 py-1 text-xs font-bold" aria-label={label+', status'} value={rec[f+'Status']||''} onChange={e=>change(f+'Status',e.target.value)}><option value="">Select</option><option value="Paid">Paid</option><option value="Unpaid">Unpaid</option></select>
   <DateInput key={rec[f+'Date']||''} className="w-full rounded-lg bg-white px-1 py-1 text-center text-xs" aria-label={label+', date'} value={rec[f+'Date']||''} onChange={v=>change(f+'Date',v)}/></div>;
  const th=t=><th className="bg-[#173F6B] text-white rounded-xl px-3 py-2">{t}</th>;
+ /* only amounts marked Paid, counted in cents */
+ const paidIn=k=>db.families.reduce((n,x)=>{const recs=k==='shirt'?[[shirtsOf(x,db),x.ex?.shirtStatus]]:k==='food'?[[x.ex?.food,x.ex?.foodStatus]]:sharesOf(x,db).map(({room,key})=>[room.pay?.[key]?.[k],room.pay?.[key]?.[k+'Status']]);return n+recs.reduce((m,[v,st])=>m+(st==='Paid'?Math.round((+v||0)*100):0),0)},0)/100;
  return <div className="rounded-3xl bg-white border-2 border-pink p-3 md:p-4"><div className="overflow-x-auto"><table className="text-sm text-center border-separate" style={{borderSpacing:'6px 8px'}}>
   <thead><tr>{th('Family Representative')}{th('Nama Bilik')}{COLS.map(([k,n,m])=><th key={k} className="bg-[#173F6B] rounded-xl p-1.5 min-w-[9.5rem]"><p className="rounded-lg bg-white text-[#173F6B] px-1 py-1 text-xs">{n}</p><p className="rounded-lg bg-[#D8E9FB] text-[#173F6B] px-1 py-1 text-xs mt-1">{m}</p></th>)}{th('Total Paid')}{th('Total Balance')}</tr></thead>
   {db.families.map((x,n)=>{const rows=rowsOf(x,db),t=famSums(x,db),span=rows.length;
@@ -398,7 +400,9 @@ function Pay({db,set}){
      if(!r)return <td key={k} className="text-xs">-</td>;
      const rec=r.room.pay?.[r.key]||{};return <td key={k}>{cell(rec,k,x.familyName+', '+r.room.room+', '+k,(f,v)=>setRoom(r.room.id,r.key,f,v))}</td>})}
     {i===0&&<td rowSpan={span}><div className="rounded-xl bg-[#D8E9FB] px-3 py-4 font-black whitespace-nowrap">{money(t.paid)}</div></td>}
-    {i===0&&<td rowSpan={span}><div className="rounded-xl bg-blush px-3 py-4 font-black whitespace-nowrap">{money(t.due)}</div></td>}</tr>)}</tbody>})}</table></div></div>}
+    {i===0&&<td rowSpan={span}><div className="rounded-xl bg-blush px-3 py-4 font-black whitespace-nowrap">{money(t.due)}</div></td>}</tr>)}</tbody>})}
+  <tfoot><tr><th className="bg-[#173F6B] text-white rounded-xl px-3 py-3">TOTAL PAID</th><td className="bg-[#173F6B] rounded-xl"/>{COLS.map(([k])=><td key={k} className="bg-[#173F6B] rounded-xl p-1.5"><div aria-label={'Total paid '+k} className="rounded-lg bg-white text-[#173F6B] px-2 py-2 font-black whitespace-nowrap">{money(paidIn(k))}</div></td>)}
+   <td className="bg-[#173F6B] rounded-xl p-1.5"><div className="rounded-lg bg-[#D8E9FB] text-[#173F6B] px-2 py-2 font-black whitespace-nowrap">{money(db.families.reduce((n,x)=>n+Math.round(famSums(x,db).paid*100),0)/100)}</div></td><td className="bg-[#173F6B] rounded-xl"/></tr></tfoot></table></div></div>}
 function Budget({db,set}){
  const [tab,setTab]=useState('pay');
  if(!canEdit)return <Pay db={db} set={set}/>;
