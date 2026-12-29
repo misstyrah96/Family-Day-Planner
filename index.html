@@ -375,19 +375,20 @@ function Pay({db,set}){
  const setRoom=(id,key,k,v)=>set('rooms',db.rooms.map(o=>o.id===id?{...o,pay:{...o.pay,[key]:{...o.pay?.[key],[k]:v}}}:o));
  const setFam=(id,k,v)=>set('families',db.families.map(o=>o.id===id?{...o,ex:{...o.ex,[k]:v}}:o));
  const cell=(rec,f,label,change,auto)=><div className={'w-[8.5rem] mx-auto rounded-xl border-2 p-1.5 space-y-1 '+(rec[f+'Status']==='Paid'?'bg-[#DCF3E3] border-mint':'bg-blush border-pink')}>
-  <input className="w-full rounded-lg px-1 py-1 text-center font-black" type="number" min="0" step="any" aria-label={label+', RM'} placeholder="RM" disabled={auto!==undefined} value={auto!==undefined?auto:rec[f]??''} onChange={e=>change(f,e.target.value)}/>
+  <label className={'flex items-center gap-1 rounded-lg border border-gray-300 px-2 '+(auto!==undefined?'bg-[#F0F0F0]':'bg-white')}><span className="text-xs font-black shrink-0 select-none">RM</span>
+   <input className="w-full min-w-0 bg-transparent py-1 text-center font-black" type="number" min="0" step="any" inputMode="decimal" aria-label={label+', RM'} disabled={auto!==undefined} value={auto!==undefined?auto:rec[f]??''} onChange={e=>change(f,e.target.value)}/></label>
   <select className="w-full rounded-lg bg-white px-1 py-1 text-xs font-bold" aria-label={label+', status'} value={rec[f+'Status']||''} onChange={e=>change(f+'Status',e.target.value)}><option value="">Select</option><option value="Paid">Paid</option><option value="Unpaid">Unpaid</option></select>
   <DateInput key={rec[f+'Date']||''} className="w-full rounded-lg bg-white px-1 py-1 text-center text-xs" aria-label={label+', date'} value={rec[f+'Date']||''} onChange={v=>change(f+'Date',v)}/></div>;
  const th=t=><th className="bg-[#173F6B] text-white rounded-xl px-3 py-2">{t}</th>;
  return <div className="rounded-3xl bg-white border-2 border-pink p-3 md:p-4"><div className="overflow-x-auto"><table className="text-sm text-center border-separate" style={{borderSpacing:'6px 8px'}}>
-  <thead><tr>{th('Family Representative')}{th('Monthly Amount (RM)')}{COLS.map(([k,n,m])=><th key={k} className="bg-[#173F6B] rounded-xl p-1.5 min-w-[9.5rem]"><p className="rounded-lg bg-white text-[#173F6B] px-1 py-1 text-xs">{n}</p><p className="rounded-lg bg-[#D8E9FB] text-[#173F6B] px-1 py-1 text-xs mt-1">{m}</p></th>)}{th('Total Paid')}{th('Total Balance')}</tr></thead>
-  {db.families.map(x=>{const shares=sharesOf(x,db),rows=shares.length?shares:[null],t=famSums(x,db),span=rows.length,old=sum(Object.values(x.months||{}),'fee');
+  <thead><tr>{th('Family Representative')}{th('Nama Bilik')}{COLS.map(([k,n,m])=><th key={k} className="bg-[#173F6B] rounded-xl p-1.5 min-w-[9.5rem]"><p className="rounded-lg bg-white text-[#173F6B] px-1 py-1 text-xs">{n}</p><p className="rounded-lg bg-[#D8E9FB] text-[#173F6B] px-1 py-1 text-xs mt-1">{m}</p></th>)}{th('Total Paid')}{th('Total Balance')}</tr></thead>
+  {db.families.map((x,n)=>{const shares=sharesOf(x,db),rows=shares.length?shares:[null],t=famSums(x,db),span=rows.length;
    return <tbody key={x.id}>{rows.map((r,i)=><tr key={r?r.room.id+r.key:'none'}>
-    {i===0&&<th rowSpan={span} className="min-w-[9rem]"><div className="rounded-xl bg-blush px-3 py-3 text-left text-[#173F6B]"><p className="flex items-center gap-2"><L.User size={18} color="#E75C93" className="shrink-0"/><span>{x.familyName}</span></p>{old>0&&<p className="text-xs font-normal">{tr('Earlier monthly ticks')+': '+rm(old)}</p>}</div></th>}
-    {i===0&&<td rowSpan={span}><input className="inp !w-24 text-center font-bold" type="number" min="0" aria-label={'Monthly amount, '+x.familyName} value={x.fee??''} onChange={e=>set('families',db.families.map(o=>o.id===x.id?{...o,fee:e.target.value}:o))}/></td>}
+    {i===0&&<th rowSpan={span} className="min-w-[9rem]"><div className="rounded-xl bg-blush px-3 py-3 text-left text-[#173F6B]"><p className="flex items-center gap-2"><span className="w-5 shrink-0 text-right">{n+1}.</span><L.User size={18} color="#E75C93" className="shrink-0"/><span>{x.familyName}</span></p></div></th>}
+    <td>{r?<><input className="inp !w-24 text-center font-bold" readOnly disabled aria-label={'Nama Bilik, '+x.familyName} value={r.room.room||''}/>{r.who&&<p className="text-xs mt-1">{r.who}</p>}</>:<span className="text-xs">No room assigned</span>}</td>
     {COLS.map(([k])=>{if(k==='shirt'||k==='food')return i===0&&<td key={k} rowSpan={span}>{cell(x.ex||{},k,x.familyName+', '+k,(f,v)=>setFam(x.id,f,v),k==='shirt'?shirtsOf(x,db):undefined)}</td>;
      if(!r)return <td key={k} className="text-xs">No room assigned</td>;
-     const rec=r.room.pay?.[r.key]||{};return <td key={k}>{k==='depOct'&&<p className="text-xs font-bold">{r.room.room+(r.who?' · '+r.who:'')}</p>}{cell(rec,k,x.familyName+', '+r.room.room+', '+k,(f,v)=>setRoom(r.room.id,r.key,f,v))}</td>})}
+     const rec=r.room.pay?.[r.key]||{};return <td key={k}>{cell(rec,k,x.familyName+', '+r.room.room+', '+k,(f,v)=>setRoom(r.room.id,r.key,f,v))}</td>})}
     {i===0&&<td rowSpan={span}><div className="rounded-xl bg-[#D8E9FB] px-3 py-4 font-black whitespace-nowrap">{money(t.paid)}</div></td>}
     {i===0&&<td rowSpan={span}><div className="rounded-xl bg-blush px-3 py-4 font-black whitespace-nowrap">{money(t.due)}</div></td>}</tr>)}</tbody>})}</table></div></div>}
 function Budget({db,set}){
